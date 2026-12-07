@@ -710,6 +710,15 @@ function toggleSheet(open){
   const b = document.querySelector("#bbar button"); if (b) b.setAttribute("aria-expanded", String(on));
 }
 document.getElementById("sheetbg").addEventListener("click", () => toggleSheet(false));
+/* any swipe or scroll behind the More menu closes it */
+{ const bg = document.getElementById("sheetbg"), sh = document.getElementById("sheet");
+  const close = (e) => { if (sh.hidden) return; if (e && e.cancelable) e.preventDefault(); toggleSheet(false); };
+  bg.addEventListener("touchmove", close, {passive:false});
+  bg.addEventListener("wheel", close, {passive:false});
+  let y0 = 0;
+  new MutationObserver(() => { if (!sh.hidden) y0 = window.scrollY; }).observe(sh, {attributes:true, attributeFilter:["hidden"]});
+  window.addEventListener("scroll", () => { if (!sh.hidden && Math.abs(window.scrollY - y0) > 8) toggleSheet(false); }, {passive:true});
+}
 document.addEventListener("keydown", e => { if (e.key === "Escape") toggleSheet(false); });
 function currentView(){ const h = location.hash.slice(1); return VIEWS.includes(h) ? h : "plan"; }
 function show(){
