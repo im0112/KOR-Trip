@@ -149,6 +149,18 @@ ol.line .note{font-size:.92rem;margin:4px 0 6px;white-space:pre-line}
 .seg3 button[aria-pressed="true"]{background:var(--ink);color:var(--snow)}
 .staypick .sps{font-size:.84rem;margin:8px 0 0;color:var(--ink)}
 ol.line li.home .dot{border-color:var(--ink)}
+.hdr-r{display:flex;align-items:center;gap:8px}
+.aa{border:1.5px solid var(--ink);background:transparent;border-radius:999px;padding:3px 10px;font-weight:900;font-size:.85rem;cursor:pointer;color:var(--ink)}
+.aa[aria-pressed="true"]{background:var(--ink);color:var(--snow)}
+html.big{font-size:18px} html.big body{font-size:18px}
+.bar .brand{min-width:0;overflow:hidden;text-overflow:ellipsis}
+html.big .bar .brand{font-size:16.8px}
+html.big .bar .lang button, html.big .bar .aa{font-size:13.6px}
+@media (max-width:360px){ .bar{gap:6px} .hdr-r{gap:5px} .bar .lang button{padding:4px 8px} .aa{padding:3px 8px} }
+.nextup{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:2px solid var(--alert);background:var(--alertbg);border-radius:14px;padding:12px 14px;margin:0 0 16px;cursor:pointer;color:var(--ink);font:inherit}
+.nextup .nl{font-size:.78rem;font-weight:900;color:var(--alert);text-transform:uppercase;letter-spacing:.04em}
+.nextup .nt{font-weight:900;font-size:1.05rem;line-height:1.3}
+.nextup .ni{font-size:1.6rem;flex:none}
 .planb{border-left:6px solid var(--alert);background:var(--alertbg);border-radius:0 12px 12px 0;padding:12px 14px;margin:6px 0 20px}
 .planb h3{color:var(--alert)}
 .planb ul{margin:4px 0 0;padding-left:18px}
@@ -288,10 +300,11 @@ footer{color:var(--slate);font-size:.8rem;padding:20px 0 40px;border-top:1px sol
   <div class="wrap">
     <div class="bar">
       <div class="brand"><b>Seoul</b> → <i>Busan</i> ’27</div>
+      <div class="hdr-r"><button type="button" class="aa" id="aa" aria-pressed="false" title="Bigger text">A+</button>
       <div class="lang" role="group" aria-label="Language">
         <button type="button" data-lang="en">EN</button>
         <button type="button" data-lang="zh">繁中</button>
-      </div>
+      </div></div>
     </div>
     <nav class="tabs" id="tabs" aria-label="Sections"></nav>
   </div>
@@ -360,10 +373,10 @@ const TRIP = [
    title:{en:"Land & old Seoul",zh:"抵達・老首爾"},
    who:["all"],
    stops:[
-     {t:"06:30",n:{en:"Land at Incheon (ICN)",zh:"抵達仁川機場"},ko:"인천국제공항",x:true,note:{en:"kk / pika / g land first at 06:30, yy & riyue at 07:25. Meet right after the customs exit. kk / pika / g have time to pick up SIMs and WOWPASS / T-money for everyone.",zh:"kk / pika / g 06:30 先到，yy & riyue 07:25。出海關後馬上集合。kk / pika / g 可以先幫大家拿 SIM 卡和 WOWPASS／T-money。"}},
-     {t:"09:30",n:{en:"AREX to Seoul, drop bags",zh:"搭 AREX 進市區、放行李"},ko:"서울역",x:true,note:{en:"AREX Express to Seoul Station (~45 min), or the airport limousine bus if the hotel is in Myeongdong.",zh:"AREX 直達車到首爾站（約45分鐘），飯店在明洞的話也可搭機場巴士。"}},
+     {t:"06:30",n:{en:"Land at Incheon (ICN)",zh:"抵達仁川機場"},ko:"인천국제공항",nodrv:true,x:true,note:{en:"kk / pika / g land first at 06:30, yy & riyue at 07:25. Meet right after the customs exit. kk / pika / g have time to pick up SIMs and WOWPASS / T-money for everyone.",zh:"kk / pika / g 06:30 先到，yy & riyue 07:25。出海關後馬上集合。kk / pika / g 可以先幫大家拿 SIM 卡和 WOWPASS／T-money。"}},
+     {t:"09:30",n:{en:"AREX to Seoul, drop bags",zh:"搭 AREX 進市區、放行李"},ko:"서울역",nodrv:true,x:true,note:{en:"AREX Express to Seoul Station (~45 min), or the airport limousine bus if the hotel is in Myeongdong.",zh:"AREX 直達車到首爾站（約45分鐘），飯店在明洞的話也可搭機場巴士。"}},
      {t:"12:00",n:{en:"Ikseon-dong hanok alleys",zh:"益善洞韓屋巷弄"},ko:"익선동",from:"yy",note:{en:"Brunch and cafés inside old hanok houses.",zh:"在韓屋咖啡廳吃早午餐。"}},
-     {t:"14:30",n:{en:"Tteuran Tea House",zh:"뜰안 傳統茶屋"},ko:"뜰안",from:"riyue",note:{en:"Warm up with traditional tea after the overnight flight.",zh:"夜機後來杯傳統茶暖身。"}},
+     {t:"14:30",n:{en:"Tteuran Tea House",zh:"뜰안 傳統茶屋"},ko:"뜰안",drv:"뜰안 · 종로구 수표로28길 17-35",from:"riyue",note:{en:"Warm up with traditional tea after the overnight flight. I couldn’t confirm its opening hours — check Naver Map the day before.",zh:"夜機後來杯傳統茶暖身。營業時間查不到確認資料——前一天在 Naver 地圖確認。"}},
      {t:"16:30",n:{en:"Check in, rest",zh:"辦入住、休息"},note:{en:"Everyone will be tired. Nap.",zh:"大家都很累，先睡一下。"}},
      {t:"19:00",n:{en:"Myeongdong street food & K-pop shops",zh:"明洞小吃＋K-pop 店"},ko:"명동",from:"kk",note:{en:"Street stalls open in the evening; K-pop shops along the main street.",zh:"晚上路邊攤開始營業，主街有很多 K-pop 店。"}},
    ],
@@ -377,9 +390,9 @@ const TRIP = [
    title:{en:"Palace, folk museum & murals",zh:"景福宮・民俗博物館・壁畫村"},
    who:["all"],
    stops:[
-     {t:"09:00",n:{en:"Hanbok rental",zh:"租韓服"},ko:"경복궁 한복대여",note:{en:"Shops by Gyeongbokgung open around 09:00 — e.g. Gigibebe or Dorothy Hanbok. A 4-hour rental is roughly ₩13,000–15,000; dressing 5 people takes 30–45 min. Wear thermals underneath — it’s January.",zh:"景福宮旁的韓服店約 09:00 開門，例如 Gigibebe 或 Dorothy Hanbok。租4小時約 ₩13,000–15,000，5個人換裝約30–45分鐘。一月很冷，裡面穿發熱衣。"}},
+     {t:"09:00",n:{en:"Hanbok rental",zh:"租韓服"},ko:"경복궁 한복대여",drv:"경복궁역",note:{en:"Shops by Gyeongbokgung open around 09:00 — e.g. Gigibebe or Dorothy Hanbok. A 4-hour rental is roughly ₩13,000–15,000; dressing 5 people takes 30–45 min. Wear thermals underneath — it’s January.",zh:"景福宮旁的韓服店約 09:00 開門，例如 Gigibebe 或 Dorothy Hanbok。租4小時約 ₩13,000–15,000，5個人換裝約30–45分鐘。一月很冷，裡面穿發熱衣。"}},
      {t:"09:45",n:{en:"Gyeongbokgung Palace",zh:"景福宮"},ko:"경복궁",note:{en:"Free entry in hanbok. Closed on Tuesdays — that’s why it’s today.",zh:"穿韓服免門票。週二休館，所以排今天。"}},
-     {t:"11:00",n:{en:"National Folk Museum of Korea",zh:"國立民俗博物館"},ko:"국립민속박물관",from:"riyue",note:{en:"Inside the palace grounds, free entry, fully indoors.",zh:"在景福宮內，免費，全室內。"}},
+     {t:"11:00",n:{en:"National Folk Museum of Korea",zh:"國立民俗博物館"},ko:"국립민속박물관",from:"riyue",note:{en:"Inside the palace grounds, free entry, fully indoors. Winter hours 09:00–17:00.",zh:"在景福宮內，免費，全室內。冬季 09:00–17:00。"}},
      {t:"12:30",n:{en:"Lunch: samgyetang",zh:"午餐：蔘雞湯"},ko:"토속촌삼계탕",note:{en:"Return the hanbok first (a 4-hour rental from 09:00 ends around 13:00). Tosokchon near the palace — expect a queue.",zh:"先還韓服（09:00 起租4小時，約 13:00 到期）。景福宮旁的土俗村，要排隊。"}},
      {t:"15:00",n:{en:"Ihwa Mural Village",zh:"梨花洞壁畫村"},ko:"이화벽화마을",from:"yy",note:{en:"Hilly lanes — wear shoes with grip in case of ice. Residents live here, keep it quiet.",zh:"坡道多，結冰時要穿防滑鞋。有居民，請保持安靜。"}},
      {t:"17:00",n:{en:"Naksan Park sunset",zh:"駱山公園看夕陽"},ko:"낙산공원",note:{en:"Sunset is around 17:35 in January; city-wall walk right above the murals.",zh:"一月約 17:35 日落，城牆步道就在壁畫村上方。"}},
@@ -397,8 +410,8 @@ const TRIP = [
    who:["all"],
    stops:[
      {t:"10:00",n:{en:"Seoul Forest Park",zh:"首爾林"},ko:"서울숲",from:"yy",note:{en:"Short winter walk; the deer enclosure is the highlight.",zh:"冬天短暫散步，小鹿園是亮點。"}},
-     {t:"11:00",n:{en:"KWANGYA @ SM Entertainment",zh:"KWANGYA @ SM 娛樂"},ko:"광야@서울",from:"kk",note:{en:"SM’s official store in Seongsu, next to Seoul Forest.",zh:"SM 官方店，就在首爾林旁的聖水。"}},
-     {t:"12:30",n:{en:"Lunch & cafés in Seongsu",zh:"聖水午餐＋咖啡"},ko:"성수동",note:{en:"Seongsu is the café/pop-up neighbourhood — wander.",zh:"聖水是咖啡廳和快閃店集中地，隨意逛。"}},
+     {t:"11:00",n:{en:"KWANGYA @ SM Entertainment",zh:"KWANGYA @ SM 娛樂"},ko:"광야@서울",drv:"광야@서울 · 성동구 왕십리로 83-21",from:"kk",note:{en:"SM’s official store in Seongsu, next to Seoul Forest. Opens 10:30.",zh:"SM 官方店，就在首爾林旁的聖水。10:30 開門。"}},
+     {t:"12:30",n:{en:"Lunch & cafés in Seongsu",zh:"聖水午餐＋咖啡"},ko:"성수동",gen:true,note:{en:"Seongsu is the café/pop-up neighbourhood — wander.",zh:"聖水是咖啡廳和快閃店集中地，隨意逛。"}},
      {t:"14:30",n:{en:"COEX Starfield Library & Ktown4u",zh:"COEX 星空圖書館＋Ktown4u"},ko:"코엑스 별마당 도서관",from:"yy · kk",note:{en:"Ktown4u’s COEX store is inside the mall. Also check theSameE & other K-pop shops on Naver Map and add them here.",zh:"Ktown4u 在 COEX 商場內。theSameE 和其他 K-pop 店請在 Naver 地圖確認位置。"}},
      {t:"18:30",n:{en:"Han River at night",zh:"夜遊漢江"},ko:"반포한강공원",from:"kk",note:{en:"Banpo Hangang Park. The rainbow fountain doesn’t run in winter — go for the night view and convenience-store ramyeon.",zh:"盤浦漢江公園。彩虹噴泉冬天不開，去看夜景、吃便利商店泡麵。"}},
    ],
@@ -414,7 +427,7 @@ const TRIP = [
    stops:[
      {t:"09:00",n:{en:"Check out",zh:"退房"},note:{en:"Bring all luggage. Hotel-to-hotel delivery won’t work here: it only delivers to hotels (not Airbnbs) and arrives after 22:00. Put big bags in lockers at Lotte World Mall or Jamsil Station — 5 suitcases may need several large lockers, so get there early.",zh:"行李全部帶出門。飯店間行李配送這次用不了：只送到飯店（不送 Airbnb），而且 22:00 後才到。大行李放樂天世界購物城或蠶室站的寄物櫃——5個行李箱可能要好幾個大櫃，早點去。"}},
      {t:"09:45",n:{en:"Seokchon Lake",zh:"石村湖"},ko:"석촌호수",from:"yy",note:{en:"Lake loop with the Lotte World Tower view.",zh:"環湖散步，看樂天塔。"}},
-     {t:"10:45",n:{en:"Lotte World Mall",zh:"樂天世界購物城"},ko:"롯데월드몰",from:"kk",note:{en:"Shopping and an early lunch.",zh:"購物＋提早吃午餐。"}},
+     {t:"10:45",n:{en:"Lotte World Mall",zh:"樂天世界購物城"},ko:"롯데월드몰",from:"kk",note:{en:"Shopping and an early lunch. The mall opens at 10:30.",zh:"購物＋提早吃午餐。商場 10:30 開門。"}},
      {t:"13:30",n:{en:"SRT: Suseo → Busan",zh:"SRT：水西 → 釜山"},ko:"수서역",x:true,note:{en:"Suseo is ~15 min from Jamsil. About 2.5 h to Busan Station. Book seats ahead in the SRT app.",zh:"水西站離蠶室約15分鐘，到釜山站約2.5小時。請先用 SRT App 訂位。"}},
      {t:"16:30",n:{en:"Check in to the Busan Airbnb",zh:"入住釜山 Airbnb"},x:true,note:{en:"See the Stay tab.",zh:"詳見「住宿」。"}},
      {t:"19:00",n:{en:"Seomyeon Young Street",zh:"西面青春街"},ko:"서면 젊음의거리",from:"kk",note:{en:"Busy food & shopping streets, about 15 min from Busan Station by subway (Line 1).",zh:"熱鬧的吃喝購物區，從釜山站搭地鐵1號線約15分鐘。"}},
@@ -430,13 +443,14 @@ const TRIP = [
    who:["all"],
    stops:[
      {t:"09:00",n:{en:"Haedong Yonggungsa Temple",zh:"海東龍宮寺"},ko:"해동용궁사",from:"riyue",note:{en:"A temple on the rocks by the sea. Taxi from Haeundae is easiest.",zh:"建在海邊岩石上的寺廟，從海雲台搭計程車最方便。"}},
-     {t:"10:45",n:{en:"Keveren House (dessert)",zh:"Keveren House 甜點店"},ko:"캐버린하우스",from:"riyue",note:{en:"In Cheongsapo, steps from the Sky Capsule stop. Signature: Duplit Bread (cream & caramel). Popular flavours sell out by evening — that’s why it’s this morning. Busan Bada Sand cookies are a 3-minute walk on the same alley.",zh:"在青沙浦，就在天空膠囊站旁。招牌是 Duplit Bread（奶油＋焦糖）。熱門口味傍晚前常賣完，所以排早上。同一條巷子走3分鐘有 Busan Bada Sand 餅乾。"}},
-     {t:"11:30",n:{en:"Sky Capsule: Cheongsapo → Mipo",zh:"天空膠囊列車：青沙浦 → 尾浦"},ko:"해운대 블루라인파크 청사포정거장",from:"kk · riyue",note:{en:"Haeundae Blueline Park. Book on Klook/KKday 2–3 days ahead. Max 4 per capsule — 5 of us need 2 capsules.",zh:"海雲台藍線公園。請提早 2–3 天在 Klook/KKday 訂。每節最多4人，5人要訂2節。"}},
-     {t:"13:00",n:{en:"Lunch: dwaeji gukbap",zh:"午餐：豬肉湯飯"},ko:"돼지국밥",note:{en:"Busan’s signature pork soup.",zh:"釜山代表美食。"}},
+     {t:"11:00",n:{en:"Keveren House (dessert)",zh:"Keveren House 甜點店"},ko:"캐버린하우스",from:"riyue",note:{en:"In Cheongsapo, steps from the Sky Capsule stop. Opens 11:00. Signature: Duplit Bread (cream & caramel). Popular flavours sell out by evening — that’s why it’s this morning. Busan Bada Sand cookies are a 3-minute walk on the same alley.",zh:"在青沙浦，就在天空膠囊站旁。11:00 開門。招牌是 Duplit Bread（奶油＋焦糖）。熱門口味傍晚前常賣完，所以排早上。同一條巷子走3分鐘有 Busan Bada Sand 餅乾。"}},
+     {t:"11:30",n:{en:"Sky Capsule: Cheongsapo → Mipo",zh:"天空膠囊列車：青沙浦 → 尾浦"},ko:"해운대 블루라인파크 청사포정거장",from:"kk · riyue",note:{en:"Haeundae Blueline Park, ~30 min ride. Winter hours 09:00–18:00. Book on Klook/KKday 2–3 days ahead. Priced per capsule (₩50,000 for 4, ₩40,000 for 2) and max 4 per capsule — 5 of us need 2 capsules, e.g. 3 + 2.",zh:"海雲台藍線公園，車程約 30 分鐘。冬季 09:00–18:00。請提早 2–3 天在 Klook/KKday 訂。按節收費（4人 ₩50,000、2人 ₩40,000），每節最多 4 人——5 人要訂 2 節，例如 3＋2。"}},
+     {t:"13:00",n:{en:"Lunch: dwaeji gukbap",zh:"午餐：豬肉湯飯"},ko:"돼지국밥",gen:true,note:{en:"Busan’s signature pork soup.",zh:"釜山代表美食。"}},
      {t:"14:00",n:{en:"Milky Shop Haeundae Mipo",zh:"Milky Shop 海雲台尾浦店"},ko:"밀키샵 해운대미포",from:"riyue",note:{en:"Souvenirs, right at Mipo station.",zh:"伴手禮，就在尾浦站。"}},
      {t:"14:45",n:{en:"Haeundae Beach",zh:"海雲台海水浴場"},ko:"해운대해수욕장",from:"kk",note:{en:"Winter beach walk.",zh:"冬日海邊散步。"}},
      {t:"15:30",n:{en:"Horangi Jella Tteok",zh:"老虎冰淇淋大福"},ko:"호랑이젤라떡",from:"yy",note:{en:"Since we’re at Haeundae anyway!",zh:"既然都來海雲台了！"}},
-     {t:"16:30",n:{en:"Haeundae Market",zh:"海雲台市場"},ko:"해운대시장",note:{en:"Eomuk, tteokbokki, snacks.",zh:"魚糕、辣炒年糕、小吃。"}},
+     {t:"16:30",n:{en:"Haeundae Market",zh:"海雲台市場"},ko:"해운대시장",note:{en:"Eomuk, tteokbokki, snacks — keep room for dinner.",zh:"魚糕、辣炒年糕、小吃——留點肚子吃晚餐。"}},
+     {t:"18:30",n:{en:"Dinner: grilled clams (jogaegui)",zh:"晚餐：烤貝類"},ko:"조개구이",gen:true,note:{en:"A Busan classic that’s great for a group of 5 — about ₩40,000+ per set. Cheongsapo has a row of clam-grill shacks (~10 min taxi from Haeundae); Haeundae has some too. Tap Naver Map to pick one nearby.",zh:"釜山經典，5 人一起吃剛好——一份約 ₩40,000 起。青沙浦有一整排烤貝店（從海雲台搭計程車約 10 分鐘），海雲台也有。按 Naver 地圖找附近的。"}},
    ],
    b:[
      {en:"Strong wind or rain: the capsule may stop. Swap with ARTE Museum (indoor, from Day 6) or take the Haeundae Beach Train on the same track.",zh:"強風或下雨：膠囊列車可能停駛。改去 ARTE Museum（室內，與第6天對調），或改搭同路線的海邊列車。"},
@@ -452,11 +466,11 @@ const TRIP = [
      {ic:"🏠",names:["kk","pika","g"],t:{en:"back to the Airbnb",zh:"回 Airbnb"}}],
    stops:[
      {t:"09:30",n:{en:"Gamcheon Culture Village",zh:"甘川文化村"},ko:"감천문화마을",from:"riyue",note:{en:"Colourful hillside village. Take a taxi up, walk down.",zh:"彩色山城，搭車上去、走路下來。"}},
-     {t:"10:45",n:{en:"Squid Game dalgona challenge",zh:"魷魚遊戲椪糖挑戰"},ko:"달고나",from:"riyue",note:{en:"Find a dalgona (달고나 / 뽑기) stall and cut out the shape without breaking it! Usually a few thousand won, cash. Not confirmed which stall is open in January — tap Naver Map to search nearby.",zh:"找椪糖（달고나／뽑기）攤位，把圖案完整挖出來！通常幾千韓元，付現金。一月哪攤有開未確認——按 Naver 地圖搜尋附近。"}},
+     {t:"10:45",n:{en:"Squid Game dalgona challenge",zh:"魷魚遊戲椪糖挑戰"},ko:"달고나",gen:true,from:"riyue",note:{en:"Find a dalgona (달고나 / 뽑기) stall and cut out the shape without breaking it! Usually a few thousand won, cash. Not confirmed which stall is open in January — tap Naver Map to search nearby.",zh:"找椪糖（달고나／뽑기）攤位，把圖案完整挖出來！通常幾千韓元，付現金。一月哪攤有開未確認——按 Naver 地圖搜尋附近。"}},
      {t:"12:00",n:{en:"Jagalchi Market & BIFF Square",zh:"札嘎其市場＋BIFF 廣場"},ko:"자갈치시장",note:{en:"Seafood lunch, then ssiat hotteok at BIFF Square.",zh:"海鮮午餐，再去 BIFF 廣場吃堅果糖餅。"}},
-     {t:"13:15",n:{en:"Boogi the seagull — Busan brand shop",zh:"釜山吉祥物海鷗 Boogi — 釜山品牌商店"},ko:"광복로 87-1",from:"riyue",note:{en:"Busan’s city brand shop in the old Gwangbok-dong post office, 5 min walk from BIFF Square. Sells Busan goods and has hosted Boogi pop-ups. Check on Naver what’s on before going.",zh:"釜山城市品牌商店，在舊光復洞郵局大樓，離 BIFF 廣場走5分鐘。有賣釜山周邊，曾辦 Boogi 快閃店。出發前在 Naver 確認目前活動。"}},
+     {t:"13:15",n:{en:"Boogi the seagull — Busan brand shop",zh:"釜山吉祥物海鷗 Boogi — 釜山品牌商店"},ko:"광복로 87-1",drv:"부산 브랜드샵 · 중구 광복로 87-1",from:"riyue",note:{en:"Busan’s city brand shop in the old Gwangbok-dong post office, 5 min walk from BIFF Square. Sells Busan goods and has hosted Boogi pop-ups. Open 10:30–21:00. Check on Naver what’s on before going.",zh:"釜山城市品牌商店，在舊光復洞郵局大樓，離 BIFF 廣場走5分鐘。有賣釜山周邊，曾辦 Boogi 快閃店。出發前在 Naver 確認目前活動。"}},
      {t:"14:30",n:{en:"Huinnyeoul Culture Village",zh:"白淺灘文化村"},ko:"흰여울문화마을",note:{en:"Cliffside lanes over the sea in Yeongdo.",zh:"影島海邊懸崖小巷。"}},
-     {t:"15:30",n:{en:"ARTE Museum Busan",zh:"ARTE Museum 釜山"},ko:"아르떼뮤지엄 부산",from:"riyue",note:{en:"Immersive digital art, Yeongdo.",zh:"沉浸式數位藝術，在影島。"}},
+     {t:"15:30",n:{en:"ARTE Museum Busan",zh:"ARTE Museum 釜山"},ko:"아르떼뮤지엄 부산",drv:"아르떼뮤지엄 부산 · 영도구 해양로247번길 29",from:"riyue",note:{en:"Immersive digital art, Yeongdo. Open 10:00–20:00, last entry 19:00.",zh:"沉浸式數位藝術，在影島。10:00–20:00，最後入場 19:00。"}},
      {t:"18:30",n:{en:"Gwangalli Beach at night",zh:"廣安里夜景"},ko:"광안리해수욕장",from:"kk",note:{en:"Gwangan Bridge lights up every night. Farewell dinner.",zh:"廣安大橋每晚亮燈。歡送晚餐。"}},
      {t:"21:30",n:{en:"yy & riyue → AirSky Hotel",zh:"yy & riyue → AirSky 酒店"},ko:"에어스카이호텔",x:true,note:{en:"Grab your bags from the Airbnb, then taxi to the AirSky Hotel next to Gimhae Airport (~30 min). At check-in, book the free airport shuttle for 05:30 tomorrow.",zh:"回 Airbnb 拿行李，搭計程車到金海機場旁的 AirSky 酒店（約30分鐘）。辦入住時預約明早 05:30 的免費機場接駁車。"}},
    ],
@@ -475,11 +489,12 @@ const TRIP = [
    stops:[
      {t:"05:30",n:{en:"yy & riyue: AirSky shuttle to Gimhae Airport",zh:"yy & riyue：AirSky 接駁車去金海機場"},ko:"김해국제공항",x:true,note:{en:"Free hotel shuttle (runs from 05:00, on request) — about 8 minutes. 07:45 flight via SIN, lands KUL 19:40.",zh:"飯店免費接駁車（05:00 起，需預約），約8分鐘。07:45 起飛經新加坡，19:40 抵吉隆坡。"}},
      {t:"10:30",n:{en:"kk / pika / g: head to Yeongdo",zh:"kk / pika / g：出發去影島"},x:true,note:{en:"Taxi from the Airbnb, roughly 30–40 min depending on where it is.",zh:"從 Airbnb 搭計程車，依位置約 30–40 分鐘。"}},
-     {t:"11:15",n:{en:"Miffy Café & goods shop",zh:"Miffy 咖啡廳＋周邊商店"},ko:"미피카페 부산",from:"pika",note:{en:"Big orange building overlooking the harbour; the shop is in the basement with Busan-only Miffy (sailor Miffy, Jagalchi collection). Opens 11:00 daily. Address: 2 Wachi-ro 51beon-gil, Yeongdo-gu.",zh:"港口邊的橘色大樓，商店在地下樓，有釜山限定 Miffy（水手 Miffy、札嘎其系列）。每天 11:00 開。地址：影島區 와치로51번길 2。"}},
+     {t:"11:15",n:{en:"Miffy Café & goods shop",zh:"Miffy 咖啡廳＋周邊商店"},ko:"미피카페 부산",drv:"미피카페 부산 · 영도구 와치로51번길 2",from:"pika",note:{en:"Big orange building overlooking the harbour; the shop is in the basement with Busan-only Miffy (sailor Miffy, Jagalchi collection). Opens 11:00 daily. Address: 2 Wachi-ro 51beon-gil, Yeongdo-gu.",zh:"港口邊的橘色大樓，商店在地下樓，有釜山限定 Miffy（水手 Miffy、札嘎其系列）。每天 11:00 開。地址：影島區 와치로51번길 2。"}},
      {t:"13:00",n:{en:"Sea-view café with zipline (Age Cafe?)",zh:"海景咖啡＋飛狐滑索（Age Cafe？）"},ko:"태종대 오션플라잉 테마파크",from:"pika",note:{en:"I think this is the “flying fox” café Pika meant: Thrill on the Mug café in Taejongdae Ocean Flying Theme Park, 10 min from Miffy. Zipline runs 10:00–17:30, every 30 min. Pika, please confirm the name!",zh:"應該就是 Pika 說的飛狐咖啡廳：太宗台海洋飛行主題公園內的 Thrill on the Mug，離 Miffy 約10分鐘。滑索 10:00–17:30，每30分鐘一班。Pika 請確認名字！"}},
      {t:"15:00",n:{en:"Pika’s other shops",zh:"Pika 的其他店"},from:"pika",note:{en:"Hetras (body care), 小烏龜 (phone accessories), Apple product museum, The Whole World’s a Canvas exhibition — locations not found yet. Search each on Naver Map and fit in the ones on the way to Gwangalli.",zh:"Hetras（身體保養）、小烏龜（手機配件）、蘋果博物館、The Whole World’s a Canvas 展覽——還沒找到位置。在 Naver 地圖搜尋，順路去廣安里的就加進來。"}},
      {t:"17:00",n:{en:"Nasub — sea-view bar",zh:"Nasub 海景酒吧"},ko:"나섭 광안리",from:"pika",note:{en:"Right on Gwangalli Beach, full windows facing Gwangan Bridge. Cocktails with DJ music, about US$20–30 per person, open till 2am. Sunset ~17:30, then walk out for the drone show.",zh:"就在廣安里海灘，整面落地窗看廣安大橋。調酒＋DJ 音樂，每人約 US$20–30，營業到凌晨2點。約 17:30 日落，接著走出去看無人機秀。"}},
      {t:"19:00",n:{en:"Gwangalli M Drone Light Show",zh:"廣安里 M 無人機燈光秀"},ko:"광안리해수욕장",from:"kk",note:{en:"Every Saturday. Winter shows are at 19:00 and 21:00. Can be cancelled for wind or rain.",zh:"每週六演出，冬季 19:00 與 21:00 兩場。強風下雨可能取消。"}},
+     {t:"19:20",n:{en:"Dinner in Gwangalli",zh:"廣安里晚餐"},ko:"광안리 맛집",gen:true,note:{en:"After the 19:00 show: raw fish (hoe) or grilled seafood along the beach road, many with bridge views. Stay for the 21:00 show if you missed anything.",zh:"19:00 秀結束後：海邊路上吃生魚片或烤海鮮，很多店看得到大橋。想再看一次可以等 21:00 那場。"}},
    ],
    b:[
      {en:"Zipline closed (wind or winter): the café still has the sea view — just skip the ride.",zh:"滑索停駛（強風或冬季）：咖啡廳一樣看得到海景，跳過滑索就好。"},
@@ -494,7 +509,7 @@ const TRIP = [
    stops:[
      {t:"10:00",n:{en:"Check out, store luggage",zh:"退房、寄放行李"},note:{en:"Ask the host, or use lockers at Busan / Seomyeon stations.",zh:"問房東，或用釜山站／西面站寄物櫃。"}},
      {t:"11:00",n:{en:"Bupyeong Kkangtong Market / Seomyeon",zh:"富平罐頭市場／西面"},ko:"부평깡통시장",note:{en:"Last-minute snacks and shopping.",zh:"最後採買＋小吃。"}},
-     {t:"14:00",n:{en:"Last meal: milmyeon",zh:"最後一餐：小麥冷麵"},ko:"밀면",note:{en:"Busan’s cold wheat noodles.",zh:"釜山特色冷麵。"}},
+     {t:"14:00",n:{en:"Last meal: milmyeon",zh:"最後一餐：小麥冷麵"},ko:"밀면",gen:true,note:{en:"Busan’s cold wheat noodles.",zh:"釜山特色冷麵。"}},
      {t:"17:00",n:{en:"kk / pika / g: taxi to Gimhae Airport",zh:"kk / pika / g：搭車去金海機場"},ko:"김해국제공항",x:true,note:{en:"Be at the airport by 18:10 for the 20:10 flight.",zh:"20:10 的班機，18:10 前到機場。"}},
      {t:"20:10",n:{en:"kk / pika / g: fly to KUL (lands 02:10 +1)",zh:"kk / pika / g：飛吉隆坡（隔天 02:10 抵達）"},x:true},
    ],
@@ -708,7 +723,7 @@ function openDriver(ko, en){
 document.getElementById("drv-close").addEventListener("click", () => drv.close ? drv.close() : drv.removeAttribute("open"));
 
 /* ---------- ROUTE MAPS ---------- */
-const MODE = {walk:{en:"Walk",zh:"步行"},subway:{en:"Subway",zh:"地鐵"},taxi:{en:"Taxi",zh:"計程車"},arex:{en:"AREX train",zh:"機場快線"},srt:{en:"SRT train",zh:"SRT 高鐵"},capsule:{en:"Sky Capsule",zh:"天空膠囊列車"},shuttle:{en:"Hotel shuttle",zh:"飯店接駁車"}};
+const MODE = {bus:{en:"Bus",zh:"公車"},walk:{en:"Walk",zh:"步行"},subway:{en:"Subway",zh:"地鐵"},taxi:{en:"Taxi",zh:"計程車"},arex:{en:"AREX train",zh:"機場快線"},srt:{en:"SRT train",zh:"SRT 高鐵"},capsule:{en:"Sky Capsule",zh:"天空膠囊列車"},shuttle:{en:"Hotel shuttle",zh:"飯店接駁車"}};
 const MAPS = {
  d1:{city:"seoul",pts:[
   {k:"인천국제공항",n:{en:"Incheon Airport",zh:"仁川機場"},ll:[37.4602,126.4407],far:true,i:0},
@@ -863,7 +878,7 @@ function renderMap(d, M, mapIdx){
     if (best){ const t = mk("text",{x:best[0]+4,y:best[1]+rw/2+16,"font-size":12,"font-weight":700,fill:"var(--sea)",opacity:0.85}); t.textContent = LANG==="zh"?"漢江":"Han River"; g.append(t); }
   }
   const insetSlot = mk("g",{}); g.append(insetSlot);
-  const style = (m) => m==="walk" ? {dash:"1 7",w:4} : m==="taxi" ? {dash:"9 6",w:4} : (m==="srt"||m==="arex") ? {dash:"",w:6,c:"var(--sea)"} : m==="capsule" ? {dash:"3 4",w:7} : {dash:"",w:5};
+  const style = (m) => m==="walk" ? {dash:"1 7",w:4} : m==="bus" ? {dash:"14 4",w:5} : m==="taxi" ? {dash:"9 6",w:4} : (m==="srt"||m==="arex") ? {dash:"",w:6,c:"var(--sea)"} : m==="capsule" ? {dash:"3 4",w:7} : {dash:"",w:5};
   for (let j=1;j<M.pts.length;j++){
     if (M.pts[j].brk) continue;
     const s = style(M.pts[j].go ? M.pts[j].go[0] : "walk");
@@ -969,13 +984,13 @@ const icSpan = (ic) => el("span",{class:"ic","aria-hidden":"true"}, ic);
 
 /* ---------- SEOUL STAY OPTIONS (not booked yet: compare routes) ---------- */
 const SEOUL_STAY = {
-  a1:{short:{en:"Option 1",zh:"方案 1"}, n:{en:"Airbnb (Huam-dong)",zh:"Airbnb（厚岩洞）"}, ko:"후암동", ll:[37.5487,126.9810], pp:361,
+  a1:{short:{en:"Option 1",zh:"方案 1"}, n:{en:"Airbnb (Huam-dong)",zh:"Airbnb（厚岩洞）"}, ko:"후암동", drv:"용산구 후암동", ll:[37.5487,126.9810], pp:361,
       url:"https://www.airbnb.com/rooms/1062674670320681724",
       sub:{en:"≈RM361 each · 3 bedrooms, 4 queen beds · free bag storage · on the Namsan slope, ~10 min taxi to Myeongdong",zh:"每人約 RM361 · 3 房 4 張 Queen 床 · 免費寄放行李 · 在南山坡上，到明洞計程車約 10 分鐘"}},
-  a2:{short:{en:"Option 2",zh:"方案 2"}, n:{en:"Airbnb (Haebangchon)",zh:"Airbnb（解放村）"}, ko:"해방촌", ll:[37.5438,126.9890], pp:349,
+  a2:{short:{en:"Option 2",zh:"方案 2"}, n:{en:"Airbnb (Haebangchon)",zh:"Airbnb（解放村）"}, ko:"해방촌", drv:"용산구 용산동2가 · 용암초등학교입구 앞", ll:[37.5438,126.9890], pp:349,
       url:"https://www.airbnb.com/rooms/1544691865023480369",
       sub:{en:"≈RM349 each · 3 bedrooms, one with bunk beds, 2 bathrooms · steep hills, ~15 min taxi to Myeongdong",zh:"每人約 RM349 · 3 房（一間上下舖）、2 衛浴 · 坡很陡，到明洞計程車約 15 分鐘"}},
-  lh:{short:{en:"Line Hotel",zh:"Line Hotel"}, n:{en:"Line Hotel Myeongdong",zh:"明洞 Line Hotel"}, ko:"라인호텔 명동", ll:[37.5653,126.9837], pp:586,
+  lh:{short:{en:"Line Hotel",zh:"Line Hotel"}, n:{en:"Line Hotel Myeongdong",zh:"明洞 Line Hotel"}, ko:"라인호텔 명동", drv:"라인호텔 명동 · 중구 명동3길 36", ll:[37.5653,126.9837], pp:586,
       url:"https://www.trip.com/w/R9CLQ0ygQX2",
       sub:{en:"≈RM586 each with 3 rooms (less if a triple room is free) · flat, in Myeongdong, Line 2 at the door · no breakfast",zh:"每人約 RM586（3 間房；有三人房會更便宜）· 平地、就在明洞、2 號線就在旁邊 · 不含早餐"}},
 };
@@ -1009,7 +1024,7 @@ const SUB = (en, zh) => ({en:"🚇 "+en, zh:"🚇 "+zh});
 /* each leg: [recommended mode, subway door-to-door minutes, steps, taxi minutes] */
 const SR = {
  a1:{
-  d1:{drop:["10:30",["taxi",30,RT(SUB("Line 4 from Seoul Stn, 1 stop to Sookmyung Women’s Univ.","首爾站搭 4 號線一站到淑大入口"), T2("🚶 ~1.1 km uphill (~20 min) with the bags","🚶 拖行李上坡約 1.1 公里（約 20 分鐘）")),10]],
+  d1:{drop:["10:30",["taxi",null,null,10]],
       ik:["subway",40,RT(WK.a1dn, SUB("Line 4 → change at Chungmuro to Line 3 → Jongno 3-ga","4 號線 → 忠武路轉 3 號線 → 鐘路3街"), WK.ik),20],
       ci:["taxi",45,RT(WK.ikb, SUB("Line 3 → change at Chungmuro to Line 4 → Sookmyung Women’s Univ.","3 號線 → 忠武路轉 4 號線 → 淑大入口"), WK.a1up),20],
       md:["taxi",25,RT(WK.a1dn, SUB("Line 4, 3 stops to Myeongdong","4 號線三站到明洞"), WK.md),10],
@@ -1018,18 +1033,18 @@ const SR = {
       back:["21:00",["taxi",45,RT(WK.gjD, SUB("Line 4 straight to Sookmyung Women’s Univ.","4 號線直達淑大入口"), WK.a1up),20]]},
   d3:{out:["09:30",["taxi",55,RT(WK.a1dn, SUB("Line 4 → change at Dongdaemun History & Culture Park to Line 2 → Ttukseom","4 號線 → 東大門歷史文化公園轉 2 號線 → 纛島"), WK.sf2),25]],
       back:["21:00",["taxi",60,RT(WK.bp, SUB("Line 3 → change at Chungmuro to Line 4 → Sookmyung Women’s Univ.","3 號線 → 忠武路轉 4 號線 → 淑大入口"), WK.a1up),15]]},
-  d4:{out:["09:00",["taxi",65,RT(T2("🚶 ~1.1 km downhill (~15 min) with all the suitcases","🚶 拖全部行李下坡約 1.1 公里（約 15 分鐘）"), SUB("Line 4 → change at Dongdaemun History & Culture Park to Line 2 → Jamsil","4 號線 → 東大門歷史文化公園轉 2 號線 → 蠶室"), WK.js),40]]}},
+  d4:{out:["09:00",["taxi",null,null,40]]}},
  a2:{
-  d1:{drop:["10:35",["taxi",40,RT(SUB("Line 4 from Seoul Stn → change at Samgakji to Line 6 → Noksapyeong","首爾站搭 4 號線 → 三角地轉 6 號線 → 綠莎坪"), T2("🚶 ~1.2 km uphill (~20 min) with the bags","🚶 拖行李上坡約 1.2 公里（約 20 分鐘）")),15]],
-      ik:["taxi",50,RT(WK.a2dn, SUB("Line 6 → Samgakji, Line 4 → Chungmuro, Line 3 → Jongno 3-ga (2 changes)","6 號線 → 三角地轉 4 號線 → 忠武路轉 3 號線 → 鐘路3街（轉兩次）"), WK.ik),25],
-      ci:["taxi",55,RT(WK.ikb, SUB("Line 3 → Chungmuro, Line 4 → Samgakji, Line 6 → Noksapyeong (2 changes)","3 號線 → 忠武路轉 4 號線 → 三角地轉 6 號線 → 綠莎坪（轉兩次）"), WK.a2up),25],
-      md:["taxi",35,RT(WK.a2dn, SUB("Line 6 → change at Samgakji to Line 4 → Myeongdong","6 號線 → 三角地轉 4 號線 → 明洞"), WK.md),15],
-      back:["21:00",["taxi",40,RT(WK.mdb, SUB("Line 4 → change at Samgakji to Line 6 → Noksapyeong","4 號線 → 三角地轉 6 號線 → 綠莎坪"), WK.a2up),15]]},
-  d2:{out:["08:20",["taxi",50,RT(WK.a2dn, SUB("Line 6 → Samgakji, Line 4 → Chungmuro, Line 3 → Gyeongbokgung (2 changes)","6 號線 → 三角地轉 4 號線 → 忠武路轉 3 號線 → 景福宮（轉兩次）")),25]],
-      back:["21:00",["taxi",55,RT(WK.gjD, SUB("Line 4 → change at Samgakji to Line 6 → Noksapyeong","4 號線 → 三角地轉 6 號線 → 綠莎坪"), WK.a2up),25]]},
+  d1:{drop:["10:35",["taxi",null,null,15]],
+      ik:["bus",50,RT(WK.a2dn, SUB("Line 6 → Samgakji, Line 4 → Chungmuro, Line 3 → Jongno 3-ga (2 changes)","6 號線 → 三角地轉 4 號線 → 忠武路轉 3 號線 → 鐘路3街（轉兩次）"), WK.ik),25],
+      ci:["bus",55,RT(WK.ikb, SUB("Line 3 → Chungmuro, Line 4 → Samgakji, Line 6 → Noksapyeong (2 changes)","3 號線 → 忠武路轉 4 號線 → 三角地轉 6 號線 → 綠莎坪（轉兩次）"), WK.a2up),25],
+      md:["bus",35,RT(WK.a2dn, SUB("Line 6 → change at Samgakji to Line 4 → Myeongdong","6 號線 → 三角地轉 4 號線 → 明洞"), WK.md),15],
+      back:["21:00",["bus",40,RT(WK.mdb, SUB("Line 4 → change at Samgakji to Line 6 → Noksapyeong","4 號線 → 三角地轉 6 號線 → 綠莎坪"), WK.a2up),15]]},
+  d2:{out:["08:15",["bus",50,RT(WK.a2dn, SUB("Line 6 → Samgakji, Line 4 → Chungmuro, Line 3 → Gyeongbokgung (2 changes)","6 號線 → 三角地轉 4 號線 → 忠武路轉 3 號線 → 景福宮（轉兩次）")),25]],
+      back:["21:00",["bus",55,RT(WK.gjD, SUB("Line 4 → change at Samgakji to Line 6 → Noksapyeong","4 號線 → 三角地轉 6 號線 → 綠莎坪"), WK.a2up),25]]},
   d3:{out:["09:35",["taxi",55,RT(WK.a2dn, SUB("Line 6 → Yaksu, Line 3 → Oksu, Gyeongui-Jungang line → Seoul Forest Stn (2 changes)","6 號線 → 藥水轉 3 號線 → 玉水轉京義中央線 → 首爾林站（轉兩次）"), WK.sfK),20]],
       back:["21:00",["taxi",70,RT(WK.bp, SUB("Line 3 → Chungmuro, Line 4 → Samgakji, Line 6 → Noksapyeong (2 changes)","3 號線 → 忠武路轉 4 號線 → 三角地轉 6 號線 → 綠莎坪（轉兩次）"), WK.a2up),12]]},
-  d4:{out:["09:00",["taxi",70,RT(T2("🚶 ~1.2 km downhill (~15 min) with all the suitcases","🚶 拖全部行李下坡約 1.2 公里（約 15 分鐘）"), SUB("Line 6 → Samgakji, Line 4 → Dongdaemun History & Culture Park, Line 2 → Jamsil (2 changes)","6 號線 → 三角地轉 4 號線 → 東大門歷史文化公園轉 2 號線 → 蠶室（轉兩次）"), WK.js),35]]}},
+  d4:{out:["09:00",["taxi",null,null,35]]}},
  lh:{
   d1:{drop:["10:30",["subway",20,RT(SUB("Line 4 from Seoul Stn, 2 stops to Myeongdong","首爾站搭 4 號線兩站到明洞"), T2("🚶 ~600 m (~8 min) to the hotel — some exits only have stairs, look for the lift","🚶 約 600 公尺（約 8 分鐘）到飯店——有些出口只有樓梯，找電梯出口")),10]],
       ik:["subway",20,RT(WK.lhE1, SUB("Line 2 → change at Euljiro 3-ga to Line 3 → Jongno 3-ga","2 號線 → 乙支路3街轉 3 號線 → 鐘路3街"), WK.ik, T2("Or walk all the way: ~1.3 km (~20 min)","或全程走路：約 1.3 公里（約 20 分鐘）")),10],
@@ -1042,14 +1057,62 @@ const SR = {
       back:["21:00",["taxi",50,RT(WK.bp, SUB("Line 3 to Euljiro 3-ga","3 號線到乙支路3街"), WK.lhE3b),25]]},
   d4:{out:["09:00",["subway",40,RT(T2("🚶 ~150 m (~2 min) to Euljiro 1-ga Stn — use the lift with the suitcases","🚶 約 150 公尺（約 2 分鐘）到乙支路入口站——拖行李請搭電梯"), SUB("Line 2 straight to Jamsil, no change","2 號線直達蠶室，不用轉車"), WK.js),35]]}},
 };
+/* bus hints — Yongsan 02 village bus loops Haebangchon ↔ Huam-dong ↔ Sookmyung Women’s Univ. Stn (Line 4) ↔ Noksapyeong; bus 402 links Seoul Station ↔ Namsan Library ↔ Huam Spring ↔ Yongsan 2-ga */
+const BUSH = (() => {
+  const B = (head, ...steps) => ({en: head.en + "\n" + steps.map(x=>x.en).join("\n"), zh: head.zh + "\n" + steps.map(x=>x.zh).join("\n")});
+  const hd = T2("Bus option:","公車方案：");
+  const arexWalk = T2("🚶 ~8–10 min from the AREX platform up to Seoul Station Bus Transfer Center (서울역버스환승센터)","🚶 從 AREX 月台走約 8–10 分鐘上到首爾站公車轉乘中心（서울역버스환승센터）");
+  const a1stop = T2("🚶 ~250 m (~4 min) to the Huam-dong terminus stop (후암동종점)","🚶 約 250 公尺（約 4 分鐘）到厚岩洞終點站（후암동종점）");
+  const a1home = T2("🚶 ~250 m (~4 min) home","🚶 約 250 公尺（約 4 分鐘）回家");
+  const a2stop = T2("🚶 ~500 m (~7 min) to Haebangchon 5-way junction stop (해방촌오거리)","🚶 約 500 公尺（約 7 分鐘）到解放村五岔路口站（해방촌오거리）");
+  const a2home = T2("🚶 ~500 m (~7 min) home","🚶 約 500 公尺（約 7 分鐘）回家");
+  const v02dn = T2("🚌 Village bus Yongsan 02 (용산02) down to Sookmyung Women’s Univ. Stn exit 7, ~5–10 min","🚌 村巴士 용산02 下到淑大入口站 7 號出口，約 5–10 分鐘");
+  const v02up1 = T2("🚌 From Sookmyung Women’s Univ. Stn exit 5, village bus Yongsan 02 (용산02) up to the Huam-dong terminus, ~5–10 min","🚌 在淑大入口站 5 號出口搭村巴士 용산02，上到厚岩洞終點站，約 5–10 分鐘");
+  const v02up2 = T2("🚌 From Sookmyung Women’s Univ. Stn exit 5, village bus Yongsan 02 (용산02) up to Haebangchon 5-way junction, ~10–15 min","🚌 在淑大入口站 5 號出口搭村巴士 용산02，上到解放村五岔路口，約 10–15 分鐘");
+  const thenSub = T2("🚇 Then the subway steps above from Sookmyung Women’s Univ. (Line 4)","🚇 接著從淑大入口（4號線）照上面的地鐵走");
+  const subTo = T2("🚇 Take the subway to Sookmyung Women’s Univ. (Line 4) instead of the station above","🚇 地鐵改坐到淑大入口（4號線）");
+  const a1dn = B(T2("🚌 Bus instead of the hill walk:","🚌 搭公車代替走坡："), a1stop, v02dn, thenSub);
+  const a1up = B(T2("🚌 Bus instead of the hill walk:","🚌 搭公車代替爬坡："), T2("🚇 Subway as above to Sookmyung Women’s Univ.","🚇 照上面坐地鐵到淑大入口"), v02up1, a1home);
+  const a2dn = B(T2("🚌 Easier by bus (no hill walk, no Line 6 change):","🚌 搭公車更輕鬆（不用走坡、不用轉 6 號線）："), a2stop, T2("🚌 Village bus Yongsan 02 (용산02) to Sookmyung Women’s Univ. Stn exit 7, ~10 min","🚌 村巴士 용산02 到淑大入口站 7 號出口，約 10 分鐘"), T2("🚇 Then Line 4 from Sookmyung Women’s Univ., changing where needed (e.g. Chungmuro for Line 3) — Naver Map shows it","🚇 再從淑大入口搭 4 號線，需要時轉車（例如忠武路轉 3 號線）——Naver 地圖會顯示"));
+  const a2up = B(T2("🚌 Easier by bus (no hill walk, no Line 6 change):","🚌 搭公車更輕鬆（不用爬坡、不用轉 6 號線）："), subTo, v02up2, a2home);
+  return {
+    a1:{d1:{drop:B(T2("🚌 With the bags, by bus:","🚌 拖行李搭公車："), arexWalk, T2("🚌 Bus 402 toward Namsan, ~10 min → Huam Mineral Spring (후암약수터)","🚌 402 往南山方向，約 10 分鐘 → 厚岩藥水터（후암약수터）"), T2("🚶 ~350 m (~5 min) to the Airbnb","🚶 約 350 公尺（約 5 分鐘）到 Airbnb")),
+            ik:a1dn, ci:a1up, md:a1dn, back:a1up},
+        d2:{out:a1dn, back:a1up}, d3:{out:a1dn, back:a1up},
+        d4:{out:T2("🚌 Village bus Yongsan 02 (~250 m walk to the stop) saves the hill, but it’s a small bus — hard with 5 suitcases.","🚌 村巴士 용산02（走約 250 公尺到站）可以省掉坡路，但車很小——5 個行李箱很難上車。")}},
+    a2:(() => {
+      const door = T2("🚶 ~40 m to the stop right outside: Yongam Elem. Sch. Entrance / Itaewon Jugong Apt. (용암초등학교입구.이태원주공아파트)","🚶 約 40 公尺到門口的站牌：용암초등학교입구.이태원주공아파트");
+      const hanshin = T2("🚶 Get off at Yongsan Hanshin Apt. (용산한신아파트), then ~550 m uphill (~8 min) home","🚶 在 용산한신아파트 下車，再上坡約 550 公尺（約 8 分鐘）回家");
+      const V = (m, ...steps) => ({m, t:{en:steps.map(x=>x.en).join("\n"), zh:steps.map(x=>x.zh).join("\n")}});
+      return {
+        d1:{drop:V(30, arexWalk, T2("🚌 Bus 401 or 406, 4 stops (~15 min) → Yongsan Hanshin Apt. (용산한신아파트)","🚌 401 或 406，4 站（約 15 分鐘）→ 용산한신아파트"), T2("🚶 ~550 m uphill (~8 min) to the Airbnb with the bags","🚶 拖行李上坡約 550 公尺（約 8 分鐘）到 Airbnb")),
+            ik:V(25, door, T2("🚌 Bus 143 toward Jeongneung (정릉), 5 stops via Namsan Tunnel 3 & Myeongdong (~20 min) → Jongno 3-ga. Tapgol Park (종로3가.탑골공원)","🚌 143 往貞陵（정릉）方向，經南山3號隧道、明洞，5 站（約 20 分鐘）→ 종로3가.탑골공원"), WK.ik),
+            ci:V(30, T2("🚶 ~300 m (~5 min) to the Jongno 3-ga. Tapgol Park stop (종로3가.탑골공원)","🚶 約 300 公尺（約 5 分鐘）到 종로3가.탑골공원 站"), T2("🚌 Bus 143 toward Gaepo-dong (개포동), 5 stops (~20 min)","🚌 143 往開浦洞（개포동）方向，5 站（約 20 分鐘）"), hanshin),
+            md:V(12, door, T2("🚌 Bus 143, 401 or 406, 2 stops through Namsan Tunnel 3 (~8 min) → Myeong-dong / Lotte Young Plaza (명동.롯데영플라자)","🚌 143、401 或 406，經南山3號隧道 2 站（約 8 分鐘）→ 명동.롯데영플라자"), T2("🚶 ~200 m to the Myeongdong street","🚶 約 200 公尺到明洞街")),
+            back:V(20, T2("🚶 ~300 m (~4 min) from Myeongdong street to the Lotte Department Store stop (롯데백화점) on Namdaemun-ro","🚶 從明洞街走約 300 公尺（約 4 分鐘）到南大門路的 롯데백화점 站"), T2("🚌 Bus 143 toward Gaepo-dong (개포동), 3 stops via Namsan Tunnel 3 (~10 min)","🚌 143 往開浦洞（개포동）方向，經南山3號隧道 3 站（約 10 分鐘）"), hanshin)},
+        d2:{out:V(35, door, T2("🚌 Bus 401 toward Seoul Station, 6 stops via Myeongdong & Jongno (~20 min) → Sejong Center (세종문화회관), Gwanghwamun","🚌 401 往首爾站方向，經明洞、鐘路 6 站（約 20 分鐘）→ 세종문화회관（光化門）"), T2("🚶 ~500 m (~7 min) to Gyeongbokgung Stn and the hanbok shops","🚶 約 500 公尺（約 7 分鐘）到景福宮站和韓服店")),
+            back:V(40, T2("🚶 ~400 m (~5 min) from the market to the Jongno 4-ga. Jongmyo stop (종로4가.종묘)","🚶 從市場走約 400 公尺（約 5 分鐘）到 종로4가.종묘 站"), T2("🚌 Bus 143 toward Gaepo-dong (개포동), 6 stops (~20 min)","🚌 143 往開浦洞（개포동）方向，6 站（約 20 分鐘）"), hanshin)},
+        d3:{out:null,
+            back:V(30, T2("🚶 ~500 m (~7 min) from the river to the Banpodaegyo Bridge South stop (반포대교남단.한강시민공원입구)","🚶 從河邊走約 500 公尺（約 7 分鐘）到 반포대교남단.한강시민공원입구 站"), T2("🚌 Bus 143 toward Jeongneung (정릉), 5 stops (~15 min) → Yongam Elem. Sch. Entrance (용암초등학교입구)","🚌 143 往貞陵（정릉）方向，5 站（約 15 分鐘）→ 용암초등학교입구"), T2("🚶 ~40 m home — the stop is right outside","🚶 約 40 公尺就到家——站牌就在門口"))},
+        d4:{out:T2("🚌 The bus stop is right outside, but city buses are crowded at rush hour — hard with 5 suitcases. Take taxis.","🚌 公車站就在門口，但尖峰時段公車很擠——5 個行李箱很難上車，搭計程車。")},
+      };
+    })(),
+    lh:{d1:{drop:T2("🚌 No bus needed: Line 4 or a taxi is quicker from Seoul Station.","🚌 不需要搭公車：從首爾站搭 4 號線或計程車比較快。")},
+        d3:{back:{m:40, t:{en:"🚶 ~500 m (~7 min) from the river to the Banpodaegyo Bridge South stop (반포대교남단.한강시민공원입구)\n🚌 Bus 143 toward Jeongneung (정릉), 7 stops via Namsan Tunnel 3 (~30 min) → Myeong-dong / Lotte Young Plaza (명동.롯데영플라자)\n🚶 ~300 m (~4 min) to the hotel", zh:"🚶 從河邊走約 500 公尺（約 7 分鐘）到 반포대교남단.한강시민공원입구 站\n🚌 143 往貞陵（정릉）方向，經南山3號隧道 7 站（約 30 分鐘）→ 명동.롯데영플라자\n🚶 約 300 公尺（約 4 分鐘）回飯店"}}}},
+  };
+})();
+const busFor = (day, key) => ((BUSH[STAY_OPT] || {})[day] || {})[key] || null;
 /* turn a leg into [map mode, minutes] and a two-way note */
-function legGo(g){ return [g[0], g[0]==="taxi" ? g[3] : g[0]==="walk" ? 3 : g[1]]; }
-function legNote(g){
+function legGo(g, bus){ return [g[0], g[0]==="taxi" ? g[3] : g[0]==="walk" ? 3 : g[0]==="bus" ? (bus && bus.m || g[1]) : g[1]]; }
+function legNote(g, bus){
   if (g[0] === "walk") return {en:"🚶 Walk " + g[2].en + ".", zh:"🚶 走路" + g[2].zh + "。"};
   const rec = {en:" (recommended)", zh:"（建議）"};
   const sub = g[1] ? {en:`Subway, ~${g[1]} min door to door${g[0]==="subway"?rec.en:""}:\n${g[2].en}`, zh:`地鐵，全程約 ${g[1]} 分鐘${g[0]==="subway"?rec.zh:""}：\n${g[2].zh}`} : null;
   const tx = g[3] ? {en:`🚕 Taxi ~${g[3]} min${g[0]==="taxi"?rec.en:""} — 5 people need 2 taxis.`, zh:`🚕 計程車約 ${g[3]} 分鐘${g[0]==="taxi"?rec.zh:""}——5 個人要叫 2 台。`} : null;
-  const parts = g[0]==="taxi" ? [tx, sub] : [sub, tx];
+  let bs = null;
+  if (bus && bus.m) bs = {en:`Bus, ~${bus.m} min door to door${g[0]==="bus"?rec.en:""}:\n${bus.t.en}`, zh:`公車，全程約 ${bus.m} 分鐘${g[0]==="bus"?rec.zh:""}：\n${bus.t.zh}`};
+  else if (bus) bs = bus;
+  const parts = g[0]==="taxi" ? [tx, bs, sub] : g[0]==="bus" ? [bs, tx, sub] : [sub, bs, tx];
   return {en: parts.filter(Boolean).map(x=>x.en).join("\n\n"), zh: parts.filter(Boolean).map(x=>x.zh).join("\n\n")};
 }
 const HN = {drop:T2("Drop bags at ","放行李："), checkin:T2("Check in, rest: ","入住、休息："), out:T2("Leave ","出發："), back:T2("Back to ","回到："), checkout:T2("Check out of ","退房：")};
@@ -1060,33 +1123,35 @@ function stayPlan(d){
   const r = (SR[STAY_OPT] || {})[d.id];
   if (!r) return {stops:base, map:M};
   const st = SEOUL_STAY[STAY_OPT];
-  const H = (kind, t, note) => ({t, n:{en:HN[kind].en+st.n.en, zh:HN[kind].zh+st.n.zh}, ko:st.ko, note, home:true});
+  const H = (kind, t, note) => ({t, n:{en:HN[kind].en+st.n.en, zh:HN[kind].zh+st.n.zh}, ko:st.ko, drv:st.drv, nodrv:(kind==="out"||kind==="checkout"), note, home:true});
   const P = (i, go) => ({k:st.ko, n:st.n, ll:st.ll, i, go});
   const pts = M.pts.map(p => Object.assign({}, p));
   const at = (sid) => base.findIndex(x => x.sid === sid);
   const pAt = (i) => pts.findIndex(p => p.i === i);
   const how = {en:"Getting here:", zh:"怎麼去："};
-  const how2 = (g) => plus(how, legNote(g));
+  const how2 = (g, key) => plus(how, legNote(g, busFor(d.id, key)));
   if (d.id === "d1"){
     base[at(1)].s = Object.assign({}, base[at(1)].s, {n:T2("AREX to Seoul Station","搭 AREX 到首爾站"), note:T2("AREX Express to Seoul Station, ~45 min. Tickets at the AREX counter in the arrivals hall.","搭 AREX 直達車到首爾站，約 45 分鐘。在入境大廳的 AREX 櫃台買票。")});
-    base.splice(at(1)+1, 0, {sid:"h1", s:H("drop", r.drop[0], plus(how2(r.drop[1]), STAY_OPT==="a2" ? T2("Ask the host now whether we can drop bags at ~10:30.","現在就先問房東 10:30 左右能不能放行李。") : STAY_OPT==="a1" ? T2("Free bag storage: leave everything and go.","可免費寄放行李，放好就出發。") : T2("The front desk keeps bags until check-in.","櫃台可寄放行李到入住。")))});
-    const ik = base[at(2)]; ik.s = Object.assign({}, ik.s, {note: plus(ik.s.note, how2(r.ik))});
-    base[at(4)].s = H("checkin", "16:30", plus(how2(r.ci), T2("Check in and nap.","入住、睡一下。")));
-    const md = base[at(5)]; md.s = Object.assign({}, md.s, {note: plus(md.s.note, how2(r.md))});
-    base.push({sid:"h9", s:H("back", r.back[0], plus(T2("Back for the night:","晚上回去："), legNote(r.back[1])))});
-    pts.splice(pAt(1)+1, 0, P("h1", legGo(r.drop[1])));
-    pts[pAt(2)].go = legGo(r.ik);
-    pts.splice(pAt(3)+1, 0, P(4, legGo(r.ci)));
-    pts[pAt(5)].go = legGo(r.md);
-    pts.push(P("h9", legGo(r.back[1])));
+    base.splice(at(1)+1, 0, {sid:"h1", s:H("drop", r.drop[0], plus(how2(r.drop[1], "drop"), STAY_OPT==="a2" ? T2("Ask the host now whether we can drop bags at ~10:30.","現在就先問房東 10:30 左右能不能放行李。") : STAY_OPT==="a1" ? T2("Free bag storage: leave everything and go.","可免費寄放行李，放好就出發。") : T2("The front desk keeps bags until check-in.","櫃台可寄放行李到入住。")))});
+    const ik = base[at(2)]; ik.s = Object.assign({}, ik.s, {note: plus(ik.s.note, how2(r.ik, "ik"))});
+    base[at(4)].s = H("checkin", "16:30", plus(how2(r.ci, "ci"), T2("Check in and nap.","入住、睡一下。")));
+    const md = base[at(5)]; md.s = Object.assign({}, md.s, {note: plus(md.s.note, how2(r.md, "md")), nodrv: r.md[0]==="walk"});
+    base.push({sid:"h9", s:Object.assign(H("back", r.back[0], how2(r.back[1], "back")), {nodrv: r.back[1][0]==="walk"})});
+    pts.splice(pAt(1)+1, 0, P("h1", legGo(r.drop[1], busFor(d.id,"drop"))));
+    pts[pAt(2)].go = legGo(r.ik, busFor(d.id,"ik"));
+    pts.splice(pAt(3)+1, 0, P(4, legGo(r.ci, busFor(d.id,"ci"))));
+    pts[pAt(5)].go = legGo(r.md, busFor(d.id,"md"));
+    pts.push(P("h9", legGo(r.back[1], busFor(d.id,"back"))));
   } else if (d.id === "d4"){
-    base[at(0)].s = H("checkout", r.out[0], plus(d.stops[0].note, plus(T2("To Seokchon Lake / Jamsil:","去石村湖／蠶室："), legNote(r.out[1]))));
-    pts.unshift(P(0)); pts[1].go = legGo(r.out[1]);
+    base[at(0)].s = H("checkout", r.out[0], plus(d.stops[0].note, T2("How to get to Seokchon Lake is on the next stop ↓","去石村湖的方法在下一站 ↓")));
+    const sk = base[at(1)]; sk.s = Object.assign({}, sk.s, {note: plus(sk.s.note, how2(r.out[1], "out"))});
+    pts.unshift(P(0)); pts[1].go = legGo(r.out[1], busFor(d.id,"out"));
   } else {
-    base.unshift({sid:"h0", s:H("out", r.out[0], plus(T2("To the first stop:","去第一站："), legNote(r.out[1])))});
-    base.push({sid:"h9", s:H("back", r.back[0], plus(T2("Back for the night:","晚上回去："), legNote(r.back[1])))});
-    pts.unshift(P("h0")); pts[1].go = legGo(r.out[1]);
-    pts.push(P("h9", legGo(r.back[1])));
+    const first = base[0]; first.s = Object.assign({}, first.s, {note: plus(first.s.note, how2(r.out[1], "out"))});
+    base.unshift({sid:"h0", s:H("out", r.out[0], T2("How to get to the first stop is on the next stop ↓","怎麼去第一站寫在下一站 ↓"))});
+    base.push({sid:"h9", s:H("back", r.back[0], how2(r.back[1], "back"))});
+    pts.unshift(P("h0")); pts[1].go = legGo(r.out[1], busFor(d.id,"out"));
+    pts.push(P("h9", legGo(r.back[1], busFor(d.id,"back"))));
   }
   return {stops:base, map:Object.assign({}, M, {pts})};
 }
@@ -1242,6 +1307,13 @@ function renderPlan(){
   if (SR[STAY_OPT][d.id]) v.append(stayPicker(() => { const p0 = document.querySelector("#v-plan .staypick"), t0 = p0 ? p0.getBoundingClientRect().top : null;
     renderPlan(); renderStay(); renderBudget();
     const p1 = document.querySelector("#v-plan .staypick"); if (t0 !== null && p1){ const dy = p1.getBoundingClientRect().top - t0; if (dy) window.scrollBy(0, dy); } }));
+  if (d.date === kstToday()){
+    const now = new Date(Date.now() + 9*3600*1000).toISOString().slice(11,16);
+    const nx = plan.stops.find(x => /^\d\d:\d\d$/.test(x.s.t) && x.s.t >= now);
+    if (nx) v.append(el("button",{type:"button",class:"nextup",onclick:()=>{ const li = document.getElementById("stop-"+nx.sid); if (li){ li.scrollIntoView({behavior:"smooth",block:"center"}); li.classList.remove("flash"); void li.offsetWidth; li.classList.add("flash"); setTimeout(()=>li.classList.remove("flash"),2100); } }},
+      el("span",{class:"ni","aria-hidden":"true",text:"⏭"}),
+      el("span",null, el("div",{class:"nl",text:LANG==="zh"?"下一站（點一下跳過去）":"Next up — tap to jump"}), el("div",{class:"nt",text:`${nx.s.t} · ${L(nx.s.n)}`}))));
+  }
   const meetEl = renderMeet(d);
   if (meetEl) v.append(meetEl);
   const mm = plan.map;
@@ -1263,8 +1335,8 @@ function renderPlan(){
   for (const {s, sid: si} of plan.stops){
     const acts = el("div",{class:"acts"});
     if (s.ko){
-      acts.append(el("button",{type:"button",class:"btn",onclick:()=>openDriver(s.ko, L(s.n))},L(S.driver)));
-      acts.append(el("a",{class:"btn",href:naver(s.ko),target:"_blank",rel:"noopener"},L(S.map)));
+      if (!s.gen && !s.nodrv) acts.append(el("button",{type:"button",class:"btn",onclick:()=>openDriver(s.drv || s.ko, L(s.n))},L(S.driver)));
+      acts.append(el("a",{class:"btn",href:naver(s.ko),target:"_blank",rel:"noopener"},s.gen ? (LANG==="zh"?"找附近的":"Find nearby") : L(S.map)));
     }
     ol.append(el("li",{class:(s.x?"transfer":"") + (s.home?" home":"") || null,id:"stop-"+si},
       el("div",{class:"t",text:s.t}), el("div",{class:"dot"}),
@@ -2009,6 +2081,13 @@ function renderBudget(){
   v.append(set);
 }
 
+/* ---------- bigger text ---------- */
+{ const b = document.getElementById("aa");
+  const apply = (on) => { document.documentElement.classList.toggle("big", on); b.setAttribute("aria-pressed", String(on)); b.title = on ? "Normal text" : "Bigger text"; };
+  let on = false; try{ on = localStorage.getItem("trip-big") === "1"; }catch(e){}
+  apply(on);
+  b.addEventListener("click", () => { on = !on; apply(on); try{ localStorage.setItem("trip-big", on ? "1" : "0"); }catch(e){} if (typeof renderPlan === "function") renderPlan(); });
+}
 /* ---------- render all ---------- */
 function renderAll(){
   document.documentElement.lang = LANG==="zh" ? "zh-Hant" : "en";
