@@ -2146,9 +2146,39 @@ function renderAll(){
     : "Built from everyone’s lists. Times and prices are guides — double-check opening hours before you go.";
   show();
 }
+/* keep the same spot on screen when switching language (English and Chinese differ in length) */
+const ANCHOR_SEL = "ol.line > li, .meet .mrow, .staypick, .nextup, .mapbox, .legs li, .planb li, details.sc, .block, .food, .shoprow, .task, .exp, .phr, tr, .warn, .pgcard, h1, h2, h3, p";
+function pageAnchor(){
+  const root = document.querySelector("section.view.on"); if (!root) return null;
+  const hdr = document.querySelector("header.top"); const Y = (hdr ? hdr.getBoundingClientRect().bottom : 0) + 12;
+  let best = null, below = null, bt = Infinity;
+  for (const x of root.querySelectorAll(ANCHOR_SEL)){ const r = x.getBoundingClientRect(); if (!r.height) continue;
+    if (r.top <= Y && r.bottom > Y) best = x; else if (r.top > Y && r.top < bt){ bt = r.top; below = x; } }
+  best = best || below;
+  if (!best) return {root:root.id, path:null, y:window.scrollY};
+  const path = []; let n = best;
+  while (n && n !== root){ path.unshift([...n.parentElement.children].indexOf(n)); n = n.parentElement; }
+  const r = best.getBoundingClientRect();
+  return {root:root.id, path, frac:(Y - r.top) / r.height, Y};
+}
+function restoreAnchor(a){
+  if (!a) return;
+  const root = document.getElementById(a.root); if (!root) return;
+  if (!a.path){ window.scrollTo(0, a.y); return; }
+  let n = root;
+  for (const k of a.path){ if (!n.children[k]) { n = null; break; } n = n.children[k]; }
+  if (!n) return;
+  const r = n.getBoundingClientRect();
+  window.scrollBy(0, (r.top + a.frac * r.height) - a.Y);
+}
 document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => {
+  if (b.dataset.lang === LANG) return;
+  const a = pageAnchor();
+  const html = document.documentElement, prev = html.style.overflowAnchor; html.style.overflowAnchor = "none";
   LANG = b.dataset.lang; try{ localStorage.setItem("trip-lang", LANG); }catch(e){}
   renderAll();
+  restoreAnchor(a);
+  requestAnimationFrame(() => { restoreAnchor(a); html.style.overflowAnchor = prev; });
 }));
 renderAll();
 initDb();
