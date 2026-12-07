@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Seoul → Busan · Jan 2027</title>
+<meta name="theme-color" content="#18212C">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;600;800;900&display=swap" rel="stylesheet">
@@ -161,6 +162,11 @@ html.big .bar .lang button, html.big .bar .aa{font-size:13.6px}
 .nextup .nl{font-size:.78rem;font-weight:900;color:var(--alert);text-transform:uppercase;letter-spacing:.04em}
 .nextup .nt{font-weight:900;font-size:1.05rem;line-height:1.3}
 .nextup .ni{font-size:1.6rem;flex:none}
+.instbar{display:flex;align-items:center;gap:12px;border:2px solid var(--sea);background:var(--card);border-radius:14px;padding:12px 14px;margin:0 0 18px}
+.instbar .ii{font-size:1.6rem;flex:none}
+.instbar .it{flex:1;min-width:0;font-size:.9rem;line-height:1.4}
+.instbar .it b{display:block;font-size:.98rem}
+.instbar .ix{border:0;background:transparent;font-size:1.2rem;color:var(--slate);cursor:pointer;padding:4px 6px;flex:none}
 .planb{border-left:6px solid var(--alert);background:var(--alertbg);border-radius:0 12px 12px 0;padding:12px 14px;margin:6px 0 20px}
 .planb h3{color:var(--alert)}
 .planb ul{margin:4px 0 0;padding-left:18px}
@@ -311,6 +317,7 @@ footer{color:var(--slate);font-size:.8rem;padding:20px 0 40px;border-top:1px sol
 </header>
 
 <main class="wrap">
+  <div id="installbar"></div>
   <div id="nojs" style="border:2px solid #C8372D;border-radius:12px;padding:12px 14px;margin:16px 0;font-weight:700;line-height:1.5">If you only see this message, this phone’s preview can’t run the page. On iPhone, open the file in the free “Documents by Readdle” app, or use the website link.<br>如果只看到這段文字，代表這支手機的預覽無法執行這個網頁。iPhone 請用免費的「Documents by Readdle」App 打開，或改用網站連結。</div>
   <section class="view" id="v-plan"></section>
   <section class="view" id="v-prep"></section>
@@ -2081,6 +2088,37 @@ function renderBudget(){
   v.append(set);
 }
 
+/* ---------- install as an app (only on a real website, e.g. GitHub Pages) ---------- */
+const PWA = { prompt:null, ok: (location.protocol === "https:" || location.hostname === "localhost") && !/claude|anthropic/i.test(location.hostname) };
+const isStandalone = () => (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
+const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+if (PWA.ok){
+  const add = (tag, attrs) => { const e = document.createElement(tag); for (const k in attrs) e.setAttribute(k, attrs[k]); document.head.append(e); };
+  add("link", {rel:"manifest", href:"manifest.webmanifest"});
+  add("link", {rel:"icon", type:"image/png", href:"icon-192.png"});
+  add("link", {rel:"apple-touch-icon", href:"apple-touch-icon.png"});
+  add("meta", {name:"apple-mobile-web-app-capable", content:"yes"});
+  add("meta", {name:"mobile-web-app-capable", content:"yes"});
+  add("meta", {name:"apple-mobile-web-app-title", content:"Korea Trip"});
+  if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+  window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); PWA.prompt = e; renderInstall(); });
+  window.addEventListener("appinstalled", () => { PWA.prompt = null; try{ localStorage.setItem("trip-inst-hide","1"); }catch(err){} renderInstall(); });
+}
+function renderInstall(){
+  const box = document.getElementById("installbar"); if (!box) return; box.textContent = "";
+  if (!PWA.ok || isStandalone()) return;
+  let hidden = false; try{ hidden = localStorage.getItem("trip-inst-hide") === "1"; }catch(e){}
+  if (hidden) return;
+  const close = el("button",{type:"button",class:"ix","aria-label":LANG==="zh"?"關閉":"Dismiss",onclick:()=>{ try{ localStorage.setItem("trip-inst-hide","1"); }catch(e){} renderInstall(); }}, "✕");
+  if (PWA.prompt){
+    box.append(el("div",{class:"instbar"}, el("span",{class:"ii","aria-hidden":"true",text:"📲"}),
+      el("div",{class:"it"}, el("b",{text:LANG==="zh"?"把行程裝成 App":"Install this trip as an app"}), LANG==="zh"?"放在主畫面，一點就開，沒網路也能看。":"It sits on your home screen, opens in one tap and works without data."),
+      el("button",{type:"button",class:"btn solid",onclick:async()=>{ const p = PWA.prompt; if (!p) return; p.prompt(); try{ await p.userChoice; }catch(e){} PWA.prompt = null; renderInstall(); }}, LANG==="zh"?"安裝":"Install"), close));
+  } else if (isIOS){
+    box.append(el("div",{class:"instbar"}, el("span",{class:"ii","aria-hidden":"true",text:"📲"}),
+      el("div",{class:"it"}, el("b",{text:LANG==="zh"?"在 iPhone 裝成 App":"Install on iPhone"}), LANG==="zh"?"用 Safari 打開這頁 → 點下方「分享」⬆️ → 「加入主畫面」。":"Open this page in Safari → tap Share ⬆️ → “Add to Home Screen”."), close));
+  }
+}
 /* ---------- bigger text ---------- */
 { const b = document.getElementById("aa");
   const apply = (on) => { document.documentElement.classList.toggle("big", on); b.setAttribute("aria-pressed", String(on)); b.title = on ? "Normal text" : "Bigger text"; };
@@ -2090,6 +2128,7 @@ function renderBudget(){
 }
 /* ---------- render all ---------- */
 function renderAll(){
+  renderInstall();
   document.documentElement.lang = LANG==="zh" ? "zh-Hant" : "en";
   document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang===LANG)));
   renderPlan(); renderBackup(); renderEat(); renderStay(); renderApps(); renderBudget(); renderInfo();
