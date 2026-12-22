@@ -3268,14 +3268,13 @@ if (PWA.ok){
   add("meta", {name:"apple-mobile-web-app-title", content:"Korea Trip"});
   if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
   window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); PWA.prompt = e; renderInstall(); });
-  window.addEventListener("appinstalled", () => { PWA.prompt = null; try{ localStorage.setItem("trip-installed","1"); }catch(err){} renderInstall(); });
-  try{ localStorage.removeItem("trip-inst-hide"); }catch(err){} /* old ✕ flag: ✕ now only hides for this visit */
+  window.addEventListener("appinstalled", () => { PWA.prompt = null; PWA.closed = true; renderInstall(); });
+  try{ localStorage.removeItem("trip-inst-hide"); localStorage.removeItem("trip-installed"); }catch(err){} /* nothing about the install bar is saved on the phone any more */
 }
 function renderInstall(){
   const box = document.getElementById("installbar"); if (!box) return; box.textContent = "";
   if (!PWA.ok || isStandalone()) return;
-  let hidden = PWA.closed === true; try{ hidden = hidden || localStorage.getItem("trip-installed") === "1"; }catch(e){}
-  if (hidden) return;
+  if (PWA.closed) return;
   const close = el("button",{type:"button",class:"ix","aria-label":LANG==="zh"?"關閉":"Dismiss",onclick:()=>{ PWA.closed = true; renderInstall(); }}, "✕");
   if (PWA.prompt){
     box.append(el("div",{class:"instbar"}, el("span",{class:"ii","aria-hidden":"true",text:"📲"}),
@@ -3286,7 +3285,7 @@ function renderInstall(){
       el("div",{class:"it"}, el("b",{text:LANG==="zh"?"在 iPhone 裝成 App":"Install on iPhone"}), LANG==="zh"?"用 Safari 打開這頁 → 點下方「分享」⬆️ → 「加入主畫面」。":"Open this page in Safari → tap Share ⬆️ → “Add to Home Screen”."), close));
   } else if (isAndroid && PWA.waited){
     box.append(el("div",{class:"instbar"}, el("span",{class:"ii","aria-hidden":"true",text:"📲"}),
-      el("div",{class:"it"}, el("b",{text:LANG==="zh"?"在 Android 裝成 App":"Install on Android"}), LANG==="zh"?"點瀏覽器右上角選單 ⋮ → 「安裝應用程式」或「加到主畫面」。":"Tap the browser menu ⋮ → “Install app” or “Add to Home screen”."), close));
+      el("div",{class:"it"}, el("b",{text:LANG==="zh"?"在 Android 裝成 App":"Install on Android"}), LANG==="zh"?"點瀏覽器選單 ⋮ → 「安裝應用程式」或「加到主畫面」。已經裝了？直接從主畫面打開。":"Tap the browser menu ⋮ → “Install app” or “Add to Home screen”. Already installed? Open it from your home screen."), close));
   }
 }
 const isAndroid = /Android/i.test(navigator.userAgent);
