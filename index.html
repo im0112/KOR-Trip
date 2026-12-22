@@ -130,6 +130,8 @@ ol.line .dot.tap:active{transform:scale(.8)}
 .lfpin .lfflag{position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);background:var(--flag);color:#fff;font-size:10.5px;font-weight:900;padding:2px 8px;border-radius:9px;white-space:nowrap;pointer-events:none;box-shadow:0 1px 3px rgba(0,0,0,.25)}
 .lfpin .lfflag::after{content:"";position:absolute;left:50%;top:100%;transform:translateX(-50%);border:4px solid transparent;border-top-color:var(--flag)}
 .lfpin.home .lfflag{bottom:calc(100% + 10px)}
+.lfpin .lfflag.num{background:var(--pc);font-size:12px;min-width:24px;text-align:center;padding:2px 7px}
+.lfpin .lfflag.num::after{border-top-color:var(--pc)}
 .stopchips{display:flex;gap:6px;overflow-x:auto;padding:10px 2px 4px;margin:0;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .stopchips::-webkit-scrollbar{display:none}
 .schip{flex-shrink:0;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--rule);border-radius:999px;padding:4px 11px 4px 4px;font:inherit;font-size:.8rem;font-weight:700;background:var(--card);color:var(--ink);cursor:pointer;white-space:nowrap;transition:background-color .15s, border-color .15s}
@@ -165,8 +167,6 @@ ol.line .dot.tap:active{transform:scale(.8)}
 .lfmap.legsel .lfpin:not(.legpin){opacity:.4}
 .lfpin.pulse{animation:lfpulse .6s ease-in-out 3}
 @keyframes lfpulse{0%,100%{box-shadow:0 0 0 0 var(--pc)}50%{box-shadow:0 0 0 10px transparent;transform:translate(-50%,-50%) scale(1.15)}}
-.lfhint{position:absolute;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.45);color:#fff;font-weight:800;font-size:.95rem;opacity:0;pointer-events:none;transition:opacity .2s;z-index:500;text-align:center;padding:20px}
-.lfhint.on{opacity:1}
 .mapbox .pin .ring{opacity:0;transform-box:fill-box;transform-origin:center;pointer-events:none}
 .mapbox .pin.pulse .ring{animation:pinring 1s ease-out 3}
 .mapbox .pin.pulse > rect:not(.ring), .mapbox .pin.pulse > text{transform-box:fill-box;transform-origin:center;animation:pinpop .5s ease-in-out 3}
@@ -1639,6 +1639,14 @@ const kakaoRoute = (a,b) => "https://map.kakao.com/link/from/"+encodeURIComponen
 /* START / END flag text for a pin that holds stop indexes `mem` out of `n` stops */
 function flagText(mem, n){ const st = mem.includes(0), en = mem.includes(n-1); if (!st && !en) return ""; const Z = LANG==="zh";
   return st && en ? (Z ? "⚑ 起點 · 終點 🏁" : "⚑ START · END 🏁") : st ? (Z ? "⚑ 起點" : "⚑ START") : (Z ? "🏁 終點" : "🏁 END"); }
+/* flag while a leg is lit up: START / END only when it really is the first or last stop; a shared 🏨 pin shows the number in play */
+function legFlag(mem, sel, n, multi){
+  if (sel === null || sel === undefined) return flagText(mem, n);
+  const Z = LANG==="zh", from = sel-1, to = sel;
+  if (mem.includes(to)) return to === n-1 ? (Z ? "🏁 終點" : "🏁 END") : (multi ? String(to+1) : "");
+  if (mem.includes(from)) return from === 0 ? (Z ? "⚑ 起點" : "⚑ START") : (multi ? String(from+1) : "");
+  return "";
+}
 /* floating "↩ Back to …" button; hides after 7 s, on tap, or when you scroll back yourself */
 function backPill(li, nm){
     let bk = document.getElementById("backpill");
@@ -1829,8 +1837,9 @@ function renderMap(d, M, mapIdx, opt){
       void li.offsetWidth; li.classList.add("flash");
       clearTimeout(li._ft); li._ft = setTimeout(() => li.classList.remove("flash"), 2100); };
     pin.addEventListener("click", go); pin.addEventListener("keydown", e => { if (e.key==="Enter"||e.key===" "){ e.preventDefault(); go(); } });
-    { const ft = flagText(members, M.pts.length); if (ft){ const fw = ft.length*6.6 + 16, fy = y - (multi ? 44 : 38);
-        const fg = mk("g",{class:"flag","pointer-events":"none"});
+    { const ft = flagText(members, M.pts.length); if (ft || multi){ const fw = Math.max(ft.length, 1)*6.6 + 16, fy = y - (multi ? 44 : 38);
+        const fg = mk("g",{class:"flag","pointer-events":"none","data-x":String(x),"data-fy":String(fy),"data-multi":multi?"1":"","data-base":ft});
+        if (!ft) fg.style.display = "none";
         fg.append(mk("rect",{x:x-fw/2,y:fy,width:fw,height:18,rx:9,fill:"var(--flag)"}));
         fg.append(mk("path",{d:`M${x-4} ${fy+18} L${x} ${fy+23} L${x+4} ${fy+18}Z`,fill:"var(--flag)"}));
         const ftx = mk("text",{x:x,y:fy+12.5,"text-anchor":"middle","font-size":10.5,"font-weight":900,fill:"#fff"}); ftx.textContent = ft; fg.append(ftx);
@@ -1910,6 +1919,8 @@ function renderMap(d, M, mapIdx, opt){
   }
   box._syncChips = (sel) => {
     const sb = box.querySelector(".startday"); if (sb) sb.classList.toggle("hide", sel !== null);
+    if (sel !== null) chipRow._last = sel;
+    if (sel === null && chipRow._last !== undefined) requestAnimationFrame(() => { const c = chipRow.querySelector(`.schip[data-j="${chipRow._last}"]`); if (c) chipRow.scrollTo({left: Math.max(0, c.offsetLeft - chipRow.clientWidth/2 + c.offsetWidth/2), behavior:"smooth"}); });
     chipRow.querySelectorAll(".schip").forEach(c => { const on = sel !== null && +c.dataset.j === sel; c.classList.toggle("on", on); c.classList.toggle("from", sel !== null && +c.dataset.j === sel-1);
       if (on){ const r = c.offsetLeft - chipRow.clientWidth/2 + c.offsetWidth/2; chipRow.scrollTo({left: Math.max(0, r), behavior:"smooth"}); } });
   };
@@ -1950,6 +1961,11 @@ function renderMap(d, M, mapIdx, opt){
     const sv = box.querySelector(".mapview svg") || box.querySelector("svg"); if (!sv) return;
     sv.classList.toggle("legsel", selLeg !== null);
     sv.querySelectorAll("[data-leg]").forEach(e => e.classList.toggle("hot", selLeg !== null && e.getAttribute("data-leg") === String(selLeg)));
+    sv.querySelectorAll(".pin .flag").forEach(fg => { const pn = fg.closest(".pin"); const mem = (pn.getAttribute("data-idx")||"").split(" ").filter(Boolean).map(Number);
+      const t = legFlag(mem, selLeg, M.pts.length, fg.getAttribute("data-multi") === "1"); if (!t){ fg.style.display = "none"; return; }
+      fg.style.display = ""; const x = +fg.getAttribute("data-x"), fy = +fg.getAttribute("data-fy"), isNum = /^\d+$/.test(t), fw = isNum ? 26 : t.length*6.6 + 16;
+      const [r, pth, tx] = fg.children; r.setAttribute("x", x-fw/2); r.setAttribute("width", fw); const fc = isNum ? (pn.querySelector("rect:not(.ring), circle")?.getAttribute("stroke") || col) : "var(--flag)";
+      r.setAttribute("fill", isNum ? col : "var(--flag)"); pth.setAttribute("fill", isNum ? col : "var(--flag)"); tx.textContent = t; tx.setAttribute("font-size", isNum ? 12 : 10.5); });
     sv.querySelectorAll(".pin").forEach(pn => { const ids = (pn.getAttribute("data-idx")||"").split(" "); const on = selLeg !== null && (ids.includes(String(selLeg-1)) || ids.includes(String(selLeg)));
       pn.classList.toggle("legpin", on); pn.classList.remove("pulse"); if (on){ void pn.getBBox(); pn.classList.add("pulse"); clearTimeout(pn._pt); pn._pt = setTimeout(() => pn.classList.remove("pulse"), 3200); } });
   };
@@ -2010,8 +2026,7 @@ function renderMap(d, M, mapIdx, opt){
   if (window.LF && navigator.onLine !== false){
     const wrapEl = box.querySelector(".mapwrap"), viewD = box.querySelector(".mapview"), zbar = box.querySelector(".zoombar");
     const lf = el("div",{class:"lfmap"}); lf.style.aspectRatio = W + " / " + H;
-    const hint = el("div",{class:"lfhint",text:LANG==="zh"?"用兩指移動或縮放地圖":"Use two fingers to move or zoom the map"});
-    const lwrap = el("div",{class:"lfwrap"}, lf, hint);
+    const lwrap = el("div",{class:"lfwrap"}, lf);
     wrapEl.prepend(lwrap); viewD.style.display = "none"; if (zbar) zbar.style.display = "none";
     const fallback = () => { try{ box._lfMap && box._lfMap.remove(); }catch(e){} box._lfMap = null; box._lfApply = null; box._lfFocus = null; lwrap.remove(); viewD.style.display = ""; if (zbar) zbar.style.display = ""; };
     setTimeout(() => { try {
@@ -2068,7 +2083,7 @@ function renderMap(d, M, mapIdx, opt){
         mem.forEach(k => used.add(k));
         const multi = mem.length > 1, pcl = p.far ? sea : (p.alt ? alt : colr);
         const lab = mem.map(k => k+1).join("·");
-        const ft = flagText(mem, M.pts.length), fl = ft ? `<span class="lfflag">${ft}</span>` : "";
+        const ft = flagText(mem, M.pts.length), fl = (ft || multi) ? `<span class="lfflag"${ft ? "" : ' style="display:none"'}>${ft}</span>` : "";
         const html = multi
           ? `<div class="pin lfpin home" style="--pc:${pcl}" data-stops="${mem.map(k=>M.pts[k].i).join(" ")}" data-idx="${mem.join(" ")}"><span class="lfi">${iconFor(p.n)}</span><span class="lfx">×${mem.length}</span>${fl}</div>`
           : `<div class="pin lfpin" style="--pc:${pcl}" data-stops="${p.i}" data-idx="${j}"><span class="lfn">${lab}</span>${p.far ? "" : `<span class="lfb">${iconFor(p.n)}</span>`}${fl}</div>`;
@@ -2085,12 +2100,11 @@ function renderMap(d, M, mapIdx, opt){
         lf.classList.toggle("legsel", sel !== null);
         for (const [k, o] of Object.entries(lines)){ const on = sel !== null && +k === sel; o.ln.setStyle({weight: on ? 9 : o.w, opacity: sel === null ? .9 : on ? 1 : .18}); if (on) o.ln.bringToFront(); }
         marks.forEach(o => { const e2 = o.mk.getElement() && o.mk.getElement().querySelector(".lfpin"); if (!e2) return; const on = sel !== null && (o.mem.includes(sel-1) || o.mem.includes(sel));
-          e2.classList.toggle("legpin", on); e2.classList.remove("pulse"); if (on){ void e2.offsetWidth; e2.classList.add("pulse"); } });
+          e2.classList.toggle("legpin", on); e2.classList.remove("pulse"); if (on){ void e2.offsetWidth; e2.classList.add("pulse"); }
+          const fe = e2.querySelector(".lfflag"); if (fe){ const t = legFlag(o.mem, sel, M.pts.length, o.mem.length > 1); fe.textContent = t; fe.style.display = t ? "" : "none"; fe.classList.toggle("num", /^\d+$/.test(t)); } });
         if (sel !== null){ const a = M.pts[sel-1], b = M.pts[sel]; map.flyToBounds(LF.latLngBounds([a.ll, b.ll]), {padding:[50,50], maxZoom:15, duration:.6}); }
       };
       box._lfFocus = (sid) => { const o = marks.find(o => o.mem.some(k => String(M.pts[k].i) === String(sid))); if (o) map.flyTo(o.ll, Math.max(map.getZoom(), 14), {duration:.6}); };
-      /* one-finger touch shows a hint (so the page still scrolls) */
-      let ht = 0; lf.addEventListener("touchstart", (e) => { if (e.touches.length === 1){ hint.classList.add("on"); clearTimeout(ht); ht = setTimeout(() => hint.classList.remove("on"), 1200); } else hint.classList.remove("on"); }, {passive:true});
       if (box._applyLeg) box._applyLeg();
     } catch(err){ fallback(); } }, 0);
   }
