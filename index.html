@@ -1078,7 +1078,6 @@ svg.leaflet-image-layer.leaflet-interactive path {
 
 <main class="wrap">
   <div id="installbar"></div>
-  <div id="nojs" style="border:2px solid #C8372D;border-radius:12px;padding:12px 14px;margin:16px 0;font-weight:700;line-height:1.5">If you only see this message, this phone’s preview can’t run the page. On iPhone, open the file in the free “Documents by Readdle” app, or use the website link.<br>如果只看到這段文字，代表這支手機的預覽無法執行這個網頁。iPhone 請用免費的「Documents by Readdle」App 打開，或改用網站連結。</div>
   <section class="view" id="v-plan"></section>
   <section class="view" id="v-prep"></section>
   <section class="view" id="v-backup"></section>
@@ -1114,7 +1113,6 @@ svg.leaflet-image-layer.leaflet-interactive path {
 <script>window.LF = window.L && window.L.noConflict ? window.L.noConflict() : null;</script>
 <script>
 "use strict";
-{ const nj = document.getElementById("nojs"); if (nj) nj.remove(); }
 /* ---------- language ---------- */
 let LANG = "en";
 { let saved = null; try { saved = localStorage.getItem("trip-lang"); } catch(e) {} LANG = (saved==="en"||saved==="zh") ? saved : ((navigator.language||"").toLowerCase().startsWith("zh") ? "zh" : "en"); }
