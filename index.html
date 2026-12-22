@@ -3268,14 +3268,15 @@ if (PWA.ok){
   add("meta", {name:"apple-mobile-web-app-title", content:"Korea Trip"});
   if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
   window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); PWA.prompt = e; renderInstall(); });
-  window.addEventListener("appinstalled", () => { PWA.prompt = null; try{ localStorage.setItem("trip-inst-hide","1"); }catch(err){} renderInstall(); });
+  window.addEventListener("appinstalled", () => { PWA.prompt = null; try{ localStorage.setItem("trip-installed","1"); }catch(err){} renderInstall(); });
+  try{ localStorage.removeItem("trip-inst-hide"); }catch(err){} /* old ✕ flag: ✕ now only hides for this visit */
 }
 function renderInstall(){
   const box = document.getElementById("installbar"); if (!box) return; box.textContent = "";
   if (!PWA.ok || isStandalone()) return;
-  let hidden = false; try{ hidden = localStorage.getItem("trip-inst-hide") === "1"; }catch(e){}
+  let hidden = PWA.closed === true; try{ hidden = hidden || localStorage.getItem("trip-installed") === "1"; }catch(e){}
   if (hidden) return;
-  const close = el("button",{type:"button",class:"ix","aria-label":LANG==="zh"?"關閉":"Dismiss",onclick:()=>{ try{ localStorage.setItem("trip-inst-hide","1"); }catch(e){} renderInstall(); }}, "✕");
+  const close = el("button",{type:"button",class:"ix","aria-label":LANG==="zh"?"關閉":"Dismiss",onclick:()=>{ PWA.closed = true; renderInstall(); }}, "✕");
   if (PWA.prompt){
     box.append(el("div",{class:"instbar"}, el("span",{class:"ii","aria-hidden":"true",text:"📲"}),
       el("div",{class:"it"}, el("b",{text:LANG==="zh"?"把行程裝成 App":"Install this trip as an app"}), LANG==="zh"?"放在主畫面，一點就開，沒網路也能看。":"It sits on your home screen, opens in one tap and works without data."),
@@ -3283,8 +3284,14 @@ function renderInstall(){
   } else if (isIOS){
     box.append(el("div",{class:"instbar"}, el("span",{class:"ii","aria-hidden":"true",text:"📲"}),
       el("div",{class:"it"}, el("b",{text:LANG==="zh"?"在 iPhone 裝成 App":"Install on iPhone"}), LANG==="zh"?"用 Safari 打開這頁 → 點下方「分享」⬆️ → 「加入主畫面」。":"Open this page in Safari → tap Share ⬆️ → “Add to Home Screen”."), close));
+  } else if (isAndroid && PWA.waited){
+    box.append(el("div",{class:"instbar"}, el("span",{class:"ii","aria-hidden":"true",text:"📲"}),
+      el("div",{class:"it"}, el("b",{text:LANG==="zh"?"在 Android 裝成 App":"Install on Android"}), LANG==="zh"?"點瀏覽器右上角選單 ⋮ → 「安裝應用程式」或「加到主畫面」。":"Tap the browser menu ⋮ → “Install app” or “Add to Home screen”."), close));
   }
 }
+const isAndroid = /Android/i.test(navigator.userAgent);
+/* Chrome only offers its own Install button after a short visit, and some browsers (Samsung Internet, Firefox) never do — so show the menu steps after a few seconds */
+if (PWA.ok && isAndroid) setTimeout(() => { PWA.waited = true; renderInstall(); }, 4000);
 /* ---------- bigger text ---------- */
 { const b = document.getElementById("aa");
   const apply = (on) => { document.documentElement.classList.toggle("big", on); b.setAttribute("aria-pressed", String(on)); b.title = on ? "Normal text" : "Bigger text"; };
