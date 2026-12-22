@@ -1688,7 +1688,7 @@ function openVisits(pin, visits, colr, place){
 function showOnMap(sid, root){
   const pin = (root || document).querySelector(`.mapbox .pin[data-stops~="${sid}"]`);
   if (!pin){ const li = document.getElementById("stop-"+sid); if (li){ li.classList.remove("flash"); void li.offsetWidth; li.classList.add("flash"); setTimeout(()=>li.classList.remove("flash"),2100); } return; }
-  { const bx = pin.closest(".mapbox"); if (bx && bx._lfFocus && pin.closest(".lfmap")) bx._lfFocus(sid); }
+  { const bx = pin.closest(".mapbox"); const sw = bx && bx._legToStop ? bx._legToStop(sid) : false; if (!sw && bx && bx._lfFocus && pin.closest(".lfmap")) bx._lfFocus(sid); }
   const view = pin.closest(".mapview");
   if (view && view.classList.contains("zoomed")){
     const pr = pin.getBoundingClientRect(), vr = view.getBoundingClientRect();
@@ -1822,14 +1822,15 @@ function renderMap(d, M, mapIdx, opt){
       const ref = M.pts[j===0?1:j-1];
       lb.textContent = `${iconFor(p.n)} ${L(p.n)} · ${Math.round(kmBetween(p.ll, ref.ll))} km`; pin.append(lb);
     }
-    const jumpTo = (q) => { const li = document.getElementById("stop-"+M.pts[q].i); if (!li) return;
+    const closeCard = () => { const ob = pin.closest(".mapbox"); if (ob && ob._clearLeg) ob._clearLeg(); };
+    const jumpTo = (q) => { const li = document.getElementById("stop-"+M.pts[q].i); if (!li) return; closeCard();
       li.scrollIntoView({behavior:"smooth",block:"center"});
       document.querySelectorAll("ol.line li.flash").forEach(x => x.classList.remove("flash"));
       void li.offsetWidth; li.classList.add("flash");
       clearTimeout(li._ft); li._ft = setTimeout(() => li.classList.remove("flash"), 2100); };
     /* tapping a pin shows how to get there (the leg arriving at it); the first stop of the day just jumps to the timeline */
     const legTo = (q) => { const ob = pin.closest(".mapbox"); if (ob && ob._selectLeg && q > 0 && !M.pts[q].brk){ ob._selectLeg(q, false, true); return true; } return false; };
-    const go = multi ? () => openVisits(pin, members.map(q => ({n:q+1, i:M.pts[q].i, jump:() => jumpTo(q)})), pc, L(p.n)) : () => { const q = members[0]; const li = document.getElementById("stop-"+M.pts[q].i); if (!li) return;
+    const go = multi ? () => openVisits(pin, members.map(q => ({n:q+1, i:M.pts[q].i, jump:() => jumpTo(q)})), pc, L(p.n)) : () => { const q = members[0]; const li = document.getElementById("stop-"+M.pts[q].i); if (!li) return; closeCard();
       li.scrollIntoView({behavior:"smooth",block:"center"});
       document.querySelectorAll("ol.line li.flash").forEach(x => x.classList.remove("flash"));
       void li.offsetWidth; li.classList.add("flash");
@@ -2090,7 +2091,7 @@ function renderMap(d, M, mapIdx, opt){
         const mk2 = LF.marker(p.ll, {icon:LF.divIcon({className:"lf-icon", html, iconSize:null}), keyboard:true, title:`${lab}. ${L(p.n)}`, riseOnHover:true}).addTo(map);
         mk2.on("click", () => {
           const elx = mk2.getElement() && mk2.getElement().querySelector(".lfpin");
-          const jump = (k) => { const li = document.getElementById("stop-"+M.pts[k].i); if (!li) return; li.scrollIntoView({behavior:"smooth",block:"center"}); li.classList.remove("flash"); void li.offsetWidth; li.classList.add("flash"); setTimeout(()=>li.classList.remove("flash"),2100); };
+          const jump = (k) => { const li = document.getElementById("stop-"+M.pts[k].i); if (!li) return; box._clearLeg && box._clearLeg(); li.scrollIntoView({behavior:"smooth",block:"center"}); li.classList.remove("flash"); void li.offsetWidth; li.classList.add("flash"); setTimeout(()=>li.classList.remove("flash"),2100); };
           const legTo = (k) => { if (k > 0 && !M.pts[k].brk && box._selectLeg){ box._selectLeg(k, false, true); return true; } return false; };
           if (multi) openVisits(elx, mem.map(k => ({n:k+1, i:M.pts[k].i, jump:() => jump(k)})), pcl, L(p.n)); else jump(j);
         });
@@ -2109,6 +2110,12 @@ function renderMap(d, M, mapIdx, opt){
     } catch(err){ fallback(); } }, 0);
   }
   box._selectLeg = selectLeg;
+  box._clearLeg = () => { if (selLeg !== null) clearLeg(); };
+  /* a timeline dot was tapped while a route card is open → show the route that arrives at that stop instead */
+  box._legToStop = (sid) => { if (selLeg === null) return false;
+    const k = M.pts.findIndex(p => String(p.i) === String(sid));
+    if (k > 0 && !M.pts[k].brk){ selectLeg(k, false, true); return true; }
+    clearLeg(); return false; };
   box.append(el("p",{class:"mapnote",text:LANG==="zh"?"有網路時會顯示真實街道地圖（OpenStreetMap），用兩指縮放。離線時改用手繪地圖，角落的小地圖顯示位置。海岸線與河流取自 GSHHG／WDBII 資料。圖釘位置為大約位置；點地圖上的路線或下面的站名可看怎麼去（◀ ▶ 逐段查看）。點地圖上的數字跳到該行程；點行程旁的圓點可在地圖上顯示位置。":"Online, the map shows real streets (OpenStreetMap) — pinch with two fingers to zoom. Offline you get the drawn map; the small map in its corner shows where it is. Coastline and river from GSHHG/WDBII data. Pins are approximate. Tap a line, or a stop chip under the map, to see how to get there (◀ ▶ step through the day). Tap a number on the map to jump to that stop in the timeline; tap a dot in the timeline to see it on the map."}));
   return box;
 }
