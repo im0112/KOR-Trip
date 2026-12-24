@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Seoul → Busan · Jan 2027</title>
 <meta name="theme-color" content="#18212C">
+<script>/* light / dark choice, applied before the page draws so it doesn’t flash */try{var t=localStorage.getItem("trip-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;600;800;900&display=swap" rel="stylesheet">
@@ -47,7 +48,7 @@ header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;backgroun
 .brand{font-weight:900;font-size:1.05rem;letter-spacing:-.01em;white-space:nowrap}
 .brand b{color:var(--seoul)} .brand i{font-style:normal;color:var(--busan)}
 .lang{display:flex;border:1.5px solid var(--ink);border-radius:999px;overflow:hidden}
-.lang button{border:0;background:transparent;padding:4px 12px;font-weight:700;font-size:.85rem;cursor:pointer}
+.lang button{border:0;background:transparent;padding:4px 12px;font-weight:700;font-size:.85rem;cursor:pointer;white-space:nowrap}
 .lang button[aria-pressed="true"]{background:var(--ink);color:var(--snow)}
 nav.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-bottom:8px}
 nav.tabs::-webkit-scrollbar{display:none}
@@ -231,14 +232,17 @@ ol.line .note{font-size:.92rem;margin:4px 0 6px;white-space:pre-line}
 .seg3 button[aria-pressed="true"]{background:var(--ink);color:var(--snow)}
 .staypick .sps{font-size:.84rem;margin:8px 0 0;color:var(--ink)}
 ol.line li.home .dot{border-color:var(--ink)}
-.hdr-r{display:flex;align-items:center;gap:8px}
+.hdr-r{display:flex;align-items:center;gap:8px;flex-shrink:0}
 .aa{border:1.5px solid var(--ink);background:transparent;border-radius:999px;padding:3px 10px;font-weight:900;font-size:.85rem;cursor:pointer;color:var(--ink)}
 .aa[aria-pressed="true"]{background:var(--ink);color:var(--snow)}
+.aa.thm{padding:3px 7px;line-height:1.2}
+#thmtip{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 62px);transform:translate(-50%,-6px);background:var(--ink);color:var(--snow);font-weight:800;font-size:.85rem;padding:7px 14px;border-radius:999px;z-index:60;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;white-space:nowrap}
+#thmtip.on{opacity:1;transform:translate(-50%,0)}
 html.big{font-size:18px} html.big body{font-size:18px}
 .bar .brand{min-width:0;overflow:hidden;text-overflow:ellipsis}
 html.big .bar .brand{font-size:16.8px}
 html.big .bar .lang button, html.big .bar .aa{font-size:13.6px}
-@media (max-width:360px){ .bar{gap:6px} .hdr-r{gap:5px} .bar .lang button{padding:4px 8px} .aa{padding:3px 8px} }
+@media (max-width:360px){ .bar{gap:6px} .hdr-r{gap:5px} .bar .lang button{padding:4px 8px} .aa{padding:3px 8px} .aa.thm{padding:3px 5px} .brand .yr{display:none} html.big .bar .brand{font-size:15px} }
 .nextup{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:2px solid var(--alert);background:var(--alertbg);border-radius:14px;padding:12px 14px;margin:0 0 16px;cursor:pointer;color:var(--ink);font:inherit}
 .nextup .nl{font-size:.78rem;font-weight:900;color:var(--alert);text-transform:uppercase;letter-spacing:.04em}
 .nextup .nt{font-weight:900;font-size:1.05rem;line-height:1.3}
@@ -316,6 +320,30 @@ label.f input,label.f select{min-width:0;box-sizing:border-box}
 .status{font-size:.82rem;font-weight:700;color:var(--slate);margin:6px 0 12px}
 .status.bad{color:var(--alert)}
 .xfer{padding:6px 0;font-weight:700}
+.bsum .big{margin:2px 0 4px}
+#v-budget .pbar{display:flex;height:8px;border-radius:99px;overflow:hidden;background:var(--snow);margin:6px 0 4px}
+#v-budget .pbar i{display:block;height:100%;flex:0 0 auto}#v-budget .pbar .pb-pre{background:var(--seoul)}#v-budget .pbar .pb-kor{background:var(--busan)}
+.bkey{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.78rem;color:var(--slate)}
+.bkey span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px}
+.bkey .k1::before{background:var(--seoul)}.bkey .k2::before{background:var(--busan)}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:0 0 10px}
+.pcard{all:unset;box-sizing:border-box;display:flex;flex-direction:column;gap:2px;background:var(--card);border:1.5px solid var(--rule);border-radius:14px;padding:11px 12px;cursor:pointer;color:var(--ink);min-width:0}
+.pcard:focus-visible{outline:2px solid var(--sea);outline-offset:2px}
+.pcard.on{border-color:var(--sea);box-shadow:0 0 0 1px var(--sea)}
+.pc-top{display:flex;justify-content:space-between;align-items:baseline;gap:6px}
+.pc-top b{font-size:1rem;overflow:hidden;text-overflow:ellipsis}
+.pc-t{font-size:1.25rem;font-weight:900;font-variant-numeric:tabular-nums}
+.owe{font-size:.72rem;font-weight:800;color:var(--slate);white-space:nowrap}.owe.neg{color:var(--alert)}.owe.pos{color:var(--seoul)}
+.pdetail{border:1.5px solid var(--sea)}
+.pd-h{font-weight:800;font-size:.86rem;margin:12px 0 2px}
+.pd-l{display:flex;justify-content:space-between;gap:10px;font-size:.86rem;padding:3px 0;color:var(--slate)}
+.pd-l span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--ink)}
+.pd-l.sum{border-top:1px solid var(--rule);margin-top:3px;font-weight:700}
+.addbig{display:block;width:100%;padding:12px;font-size:1rem;margin:0 0 12px}
+.exp.ent{grid-template-columns:auto 1fr auto auto;align-items:center;gap:2px 10px}
+.exp.ent .ei{width:30px;height:30px;border-radius:9px;background:var(--snow);display:grid;place-items:center}
+.exp.ent .x{grid-row:auto}
+.exp.ent:last-child{border-bottom:0;padding-bottom:0}
 
 /* driver card */
 dialog#drv{border:0;padding:0;max-width:none;max-height:none;width:100%;height:100%;background:var(--ink);color:var(--snow)}
@@ -1065,8 +1093,8 @@ svg.leaflet-image-layer.leaflet-interactive path {
 <header class="top">
   <div class="wrap">
     <div class="bar">
-      <div class="brand"><b>Seoul</b> → <i>Busan</i> ’27</div>
-      <div class="hdr-r"><button type="button" class="aa" id="aa" aria-pressed="false" title="Bigger text">A+</button>
+      <div class="brand"><b>Seoul</b> → <i>Busan</i><span class="yr"> ’27</span></div>
+      <div class="hdr-r"><button type="button" class="aa thm" id="thm" title="Theme">🌓</button><button type="button" class="aa" id="aa" aria-pressed="false" title="Bigger text">A+</button>
       <div class="lang" role="group" aria-label="Language">
         <button type="button" data-lang="en">EN</button>
         <button type="button" data-lang="zh">繁中</button>
@@ -1152,7 +1180,7 @@ const TRIP = [
      {t:"12:00",n:{en:"Ikseon-dong hanok alleys",zh:"益善洞韓屋巷弄"},ko:"익선동",from:"yy",note:{en:"Brunch and cafés inside old hanok houses.",zh:"在韓屋咖啡廳吃早午餐。"}},
      {t:"14:30",n:{en:"Tteuran Tea House",zh:"뜰안 傳統茶屋"},ko:"뜰안",drv:"뜰안 · 종로구 수표로28길 17-35",from:"riyue",note:{en:"Warm up with traditional tea after the overnight flight. I couldn’t confirm its opening hours — check Naver Map the day before.",zh:"夜機後來杯傳統茶暖身。營業時間查不到確認資料——前一天在 Naver 地圖確認。"}},
      {t:"16:30",n:{en:"Check in, rest",zh:"辦入住、休息"},note:{en:"Everyone will be tired. Nap.",zh:"大家都很累，先睡一下。"}},
-     {t:"19:00",n:{en:"Myeongdong street food & K-pop shops",zh:"明洞小吃＋K-pop 店"},ko:"명동",from:"kk",note:{en:"Street stalls open in the evening; K-pop shops along the main street. kk: skip the beef skewer / wagyu torch stalls. yy & riyue: skip the fish-cake, lobster and grilled-seafood stalls — tteokbokki (ask about fish stock), hotteok, chicken skewers and egg bread are safe bets.",zh:"晚上路邊攤開始營業，主街有很多 K-pop 店。kk：避開牛肉串／火炙和牛攤。yy & riyue：避開魚糕、龍蝦和烤海鮮攤——辣炒年糕（先問有沒有魚高湯）、糖餅、雞肉串、雞蛋糕比較安全。"}},
+     {t:"19:00",n:{en:"Myeongdong street food & K-pop shops",zh:"明洞小吃＋K-pop 店"},ko:"명동",from:"kk",note:{en:"Street stalls open in the evening; K-pop shops along the main street. kk & pika: skip the beef skewer / wagyu torch stalls. yy & riyue: skip the fish-cake, lobster and grilled-seafood stalls — tteokbokki (ask about fish stock), hotteok, chicken skewers and egg bread are safe bets.",zh:"晚上路邊攤開始營業，主街有很多 K-pop 店。kk、pika：避開牛肉串／火炙和牛攤。yy & riyue：避開魚糕、龍蝦和烤海鮮攤——辣炒年糕（先問有沒有魚高湯）、糖餅、雞肉串、雞蛋糕比較安全。"}},
    ],
    b:[
      {en:"Flight delayed or too tired: skip Ikseon-dong & tea house, go straight to the hotel, just do Myeongdong dinner.",zh:"航班延誤或太累：跳過益善洞和茶屋，直接回飯店，只去明洞吃晚餐。"},
@@ -1167,10 +1195,10 @@ const TRIP = [
      {t:"09:00",n:{en:"Hanbok rental",zh:"租韓服"},ko:"경복궁 한복대여",drv:"경복궁역",note:{en:"Shops by Gyeongbokgung open around 09:00 — e.g. Gigibebe or Dorothy Hanbok. A 4-hour rental is roughly ₩13,000–15,000; dressing 5 people takes 30–45 min. Wear thermals underneath — it’s January.",zh:"景福宮旁的韓服店約 09:00 開門，例如 Gigibebe 或 Dorothy Hanbok。租4小時約 ₩13,000–15,000，5個人換裝約30–45分鐘。一月很冷，裡面穿發熱衣。"}},
      {t:"09:45",n:{en:"Gyeongbokgung Palace",zh:"景福宮"},ko:"경복궁",note:{en:"Free entry in hanbok. Closed on Tuesdays — that’s why it’s today.",zh:"穿韓服免門票。週二休館，所以排今天。"}},
      {t:"11:00",n:{en:"National Folk Museum of Korea",zh:"國立民俗博物館"},ko:"국립민속박물관",from:"riyue",note:{en:"Inside the palace grounds, free entry, fully indoors. Winter hours 09:00–17:00.",zh:"在景福宮內，免費，全室內。冬季 09:00–17:00。"}},
-     {t:"12:30",n:{en:"Lunch: samgyetang",zh:"午餐：蔘雞湯"},ko:"토속촌삼계탕",note:{en:"Return the hanbok first (a 4-hour rental from 09:00 ends around 13:00). Tosokchon near the palace — expect a queue.",zh:"先還韓服（09:00 起租4小時，約 13:00 到期）。景福宮旁的土俗村，要排隊。"}},
+     {t:"12:30",n:{en:"Lunch: samgyetang",zh:"午餐：蔘雞湯"},ko:"토속촌삼계탕",note:{en:"Return the hanbok first (a 4-hour rental from 09:00 ends around 13:00). Tosokchon near the palace — expect a queue. pika: the broth is mild, but leave the ginseng root aside and skip the free ginseng shot — both are bitter.",zh:"先還韓服（09:00 起租4小時，約 13:00 到期）。景福宮旁的土俗村，要排隊。pika：湯頭溫和，但人蔘根放一邊、附送的人蔘酒不要喝——兩個都苦。"}},
      {t:"15:00",n:{en:"Ihwa Mural Village",zh:"梨花洞壁畫村"},ko:"이화벽화마을",from:"yy",note:{en:"Hilly lanes — wear shoes with grip in case of ice. Residents live here, keep it quiet.",zh:"坡道多，結冰時要穿防滑鞋。有居民，請保持安靜。"}},
      {t:"17:00",n:{en:"Naksan Park sunset",zh:"駱山公園看夕陽"},ko:"낙산공원",note:{en:"Sunset is around 17:35 in January; city-wall walk right above the murals.",zh:"一月約 17:35 日落，城牆步道就在壁畫村上方。"}},
-     {t:"18:45",n:{en:"Gwangjang Market dinner",zh:"廣藏市場晚餐"},ko:"광장시장",from:"riyue",note:{en:"Bindaetteok (mung-bean pancake), mayak gimbap, mandu. Bring cash. kk: skip the yukhoe alley — it’s raw beef. yy & riyue: some pancakes have seafood (해물) — pick the plain or pork ones.",zh:"綠豆煎餅、麻藥紫菜飯捲、餃子。帶現金。kk：生拌牛肉巷就跳過（是生牛肉）。yy & riyue：有些煎餅有海鮮（해물）——選原味或豬肉的。"}},
+     {t:"18:45",n:{en:"Gwangjang Market dinner",zh:"廣藏市場晚餐"},ko:"광장시장",from:"riyue",note:{en:"Bindaetteok (mung-bean pancake), mayak gimbap, mandu. Bring cash. kk & pika: skip the yukhoe alley — it’s raw beef. yy & riyue: some pancakes have seafood (해물) — pick the plain or pork ones.",zh:"綠豆煎餅、麻藥紫菜飯捲、餃子。帶現金。kk、pika：生拌牛肉巷就跳過（是生牛肉）。yy & riyue：有些煎餅有海鮮（해물）——選原味或豬肉的。"}},
    ],
    b:[
      {en:"Too cold for hanbok: skip the rental and go straight to the palace (adult entry about ₩3,000).",zh:"太冷不想穿韓服：直接去景福宮（成人門票約 ₩3,000）。"},
@@ -1179,7 +1207,7 @@ const TRIP = [
    ]
  },
  { id:"d3", date:"2027-01-12", kind:"seoul",
-   bf:{t:"08:45",after:true,ll:[37.5747,127.0261],mapGo:["walk",8],nextGo:["subway",30],n:{en:"Morningway (sandwich & salad café)",zh:"Morningway 三明治沙拉店"},ko:"모닝웨이 신설동",drv:"동대문구 천호대로 23 1층 모닝웨이",note:{en:"23 Cheonho-daero — a small family-run sandwich & salad shop by Sinseol-dong Station, on the way to the train. Opens 06:30 on weekdays. Chicken-basil or ham paninis, croissants, coffee — no beef or seafood needed (kk: skip any bulgogi option). A few seats; take away if it’s full.",zh:"천호대로 23——新設洞站旁的小型家族三明治沙拉店，剛好在去搭車的路上。平日 06:30 開。雞肉羅勒或火腿帕尼尼、可頌、咖啡——不用吃牛肉或海鮮（kk：避開 bulgogi 口味）。座位不多，滿了就外帶。"},go:{en:"🚶 Walk 8 min (600 m) east along Jong-ro from the hostel.",zh:"🚶 從民宿沿鐘路往東走 8 分鐘（600 公尺）。"},next:{en:"🚇 Subway from the café · about 30 min (best)\n① Walk 3 min to Sinseol-dong Station\n② Take Line 2 (green, Seongsu branch) toward Seongsu → ride 4 stops → get off at Seongsu\n③ Change to Line 2 (green) toward City Hall → ride 1 stop → get off at Ttukseom\n④ Walk 12 min (900 m) to Seoul Forest\n\n🚕 Or taxi · about 15 min — 5 people need 2 taxis",zh:"🚇 從三明治店搭地鐵・約 30 分鐘（建議）\n① 走 3 分鐘到新設洞站\n② 搭 2 號線（綠色，聖水支線），往聖水方向 → 坐 4 站 → 聖水下車\n③ 轉 2 號線（綠色），往市廳方向 → 坐 1 站 → 纛島下車\n④ 走 12 分鐘（900 公尺）到首爾林\n\n🚕 或計程車・約 15 分鐘——5 個人要叫 2 台"}},
+   bf:{t:"08:45",after:true,ll:[37.5747,127.0261],mapGo:["walk",8],nextGo:["subway",30],n:{en:"Morningway (sandwich & salad café)",zh:"Morningway 三明治沙拉店"},ko:"모닝웨이 신설동",drv:"동대문구 천호대로 23 1층 모닝웨이",note:{en:"23 Cheonho-daero — a small family-run sandwich & salad shop by Sinseol-dong Station, on the way to the train. Opens 06:30 on weekdays. Chicken-basil or ham paninis, croissants, coffee — no beef or seafood needed (kk & pika: skip any bulgogi option). A few seats; take away if it’s full.",zh:"천호대로 23——新設洞站旁的小型家族三明治沙拉店，剛好在去搭車的路上。平日 06:30 開。雞肉羅勒或火腿帕尼尼、可頌、咖啡——不用吃牛肉或海鮮（kk、pika：避開 bulgogi 口味）。座位不多，滿了就外帶。"},go:{en:"🚶 Walk 8 min (600 m) east along Jong-ro from the hostel.",zh:"🚶 從民宿沿鐘路往東走 8 分鐘（600 公尺）。"},next:{en:"🚇 Subway from the café · about 30 min (best)\n① Walk 3 min to Sinseol-dong Station\n② Take Line 2 (green, Seongsu branch) toward Seongsu → ride 4 stops → get off at Seongsu\n③ Change to Line 2 (green) toward City Hall → ride 1 stop → get off at Ttukseom\n④ Walk 12 min (900 m) to Seoul Forest\n\n🚕 Or taxi · about 15 min — 5 people need 2 taxis",zh:"🚇 從三明治店搭地鐵・約 30 分鐘（建議）\n① 走 3 分鐘到新設洞站\n② 搭 2 號線（綠色，聖水支線），往聖水方向 → 坐 4 站 → 聖水下車\n③ 轉 2 號線（綠色），往市廳方向 → 坐 1 站 → 纛島下車\n④ 走 12 分鐘（900 公尺）到首爾林\n\n🚕 或計程車・約 15 分鐘——5 個人要叫 2 台"}},
    title:{en:"Seongsu, K-pop & Gangnam",zh:"聖水・K-pop・江南"},
    who:["all"],
    stops:[
@@ -1187,7 +1215,7 @@ const TRIP = [
      {t:"11:00",n:{en:"KWANGYA @ SM Entertainment",zh:"KWANGYA @ SM 娛樂"},ko:"광야@서울",drv:"광야@서울 · 성동구 왕십리로 83-21",from:"kk",note:{en:"SM’s official store in Seongsu, next to Seoul Forest. Opens 10:30.",zh:"SM 官方店，就在首爾林旁的聖水。10:30 開門。"}},
      {t:"12:30",n:{en:"Lunch & cafés in Seongsu",zh:"聖水午餐＋咖啡"},ko:"성수동",gen:true,note:{en:"Seongsu is the café/pop-up neighbourhood — wander.",zh:"聖水是咖啡廳和快閃店集中地，隨意逛。"}},
      {t:"14:30",n:{en:"COEX Starfield Library & Ktown4u",zh:"COEX 星空圖書館＋Ktown4u"},ko:"코엑스 별마당 도서관",from:"yy · kk",note:{en:"Ktown4u’s COEX store is inside the mall. Also check theSameE & other K-pop shops on Naver Map and add them here.",zh:"Ktown4u 在 COEX 商場內。theSameE 和其他 K-pop 店請在 Naver 地圖確認位置。"}},
-     {t:"18:30",n:{en:"Han River at night",zh:"夜遊漢江"},ko:"반포한강공원",from:"kk",note:{en:"Banpo Hangang Park. The rainbow fountain doesn’t run in winter — go for the night view and convenience-store ramyeon. kk: many ramyeon flavours use beef stock — check the pack (look for 소고기 / 쇠고기). yy & riyue: skip seafood flavours (해물, 짬뽕).",zh:"盤浦漢江公園。彩虹噴泉冬天不開，去看夜景、吃便利商店泡麵。kk：很多泡麵口味用牛肉湯底——看包裝有沒有 소고기／쇠고기。yy & riyue：避開海鮮口味（해물、짬뽕）。"}},
+     {t:"18:30",n:{en:"Han River at night",zh:"夜遊漢江"},ko:"반포한강공원",from:"kk",note:{en:"Banpo Hangang Park. The rainbow fountain doesn’t run in winter — go for the night view and convenience-store ramyeon. kk & pika: many ramyeon flavours use beef stock — check the pack (look for 소고기 / 쇠고기). yy & riyue: skip seafood flavours (해물, 짬뽕).",zh:"盤浦漢江公園。彩虹噴泉冬天不開，去看夜景、吃便利商店泡麵。kk、pika：很多泡麵口味用牛肉湯底——看包裝有沒有 소고기／쇠고기。yy & riyue：避開海鮮口味（해물、짬뽕）。"}},
    ],
    b:[
      {en:"Too cold for the river: go up Lotte World Tower (Seoul Sky) or N Seoul Tower for the night view instead.",zh:"河邊太冷：改去樂天世界塔 Seoul Sky 或 N 首爾塔看夜景。"},
@@ -1291,7 +1319,7 @@ const TRIP = [
    stops:[
      {t:"10:00",n:{en:"Check out, store luggage",zh:"退房、寄放行李"},note:{en:"Ask the host, or use lockers at Busan / Seomyeon stations.",zh:"問房東，或用釜山站／西面站寄物櫃。"}},
      {t:"11:00",n:{en:"Bupyeong Kkangtong Market / Seomyeon",zh:"富平罐頭市場／西面"},ko:"부평깡통시장",note:{en:"Last-minute snacks and shopping. It’s a Sunday and some stalls close — check Naver Map the day before; Seomyeon is the backup.",zh:"最後採買＋小吃。當天是星期日，部分攤位會休息——前一天先查 Naver Map；不行就改去西面。"}},
-     {t:"14:00",n:{en:"Last meal: Seomyeon pork-soup alley",zh:"最後一餐：西面豬肉湯飯街"},ko:"서면 돼지국밥골목",gen:true,note:{en:"A whole street of dwaeji gukbap shops in Seomyeon — Busan’s classic, and fine for kk (no beef). We swapped out milmyeon: its broth is usually beef.",zh:"西面一整條豬肉湯飯街——釜山經典，kk 也能吃（沒有牛肉）。原本的小麥冷麵換掉了：湯頭通常是牛骨熬的。"}},
+     {t:"14:00",n:{en:"Last meal: Seomyeon pork-soup alley",zh:"最後一餐：西面豬肉湯飯街"},ko:"서면 돼지국밥골목",gen:true,note:{en:"A whole street of dwaeji gukbap shops in Seomyeon — Busan’s classic, and fine for kk & pika (no beef). We swapped out milmyeon: its broth is usually beef.",zh:"西面一整條豬肉湯飯街——釜山經典，kk、pika 也能吃（沒有牛肉）。原本的小麥冷麵換掉了：湯頭通常是牛骨熬的。"}},
      {t:"17:00",n:{en:"kk / pika / g: taxi to Gimhae Airport",zh:"kk / pika / g：搭車去金海機場"},ko:"김해국제공항",x:true,note:{en:"Be at the airport by 18:10 for the 20:10 flight.",zh:"20:10 的班機，18:10 前到機場。"}},
      {t:"20:10",n:{en:"kk / pika / g: fly to KUL (lands 02:10 +1)",zh:"kk / pika / g：飛吉隆坡（隔天 02:10 抵達）"},x:true},
    ],
@@ -1361,7 +1389,7 @@ const SCENARIOS = [
 const FOOD = {
  seoul:[
   {n:{en:"Bindaetteok & mayak gimbap",zh:"綠豆煎餅＋麻藥紫菜飯捲"},ko:"빈대떡 · 마약김밥",p:"₩5,000–9,000",w:{en:"Gwangjang Market (Day 2)",zh:"廣藏市場（第2天）"}},
-  {n:{en:"Samgyetang (ginseng chicken soup)",zh:"蔘雞湯"},ko:"삼계탕",p:"₩20,000+",w:{en:"Tosokchon near Gyeongbokgung (Day 2) — perfect for winter",zh:"景福宮旁土俗村（第2天），冬天最適合"}},
+  {n:{en:"Samgyetang (ginseng chicken soup)",zh:"蔘雞湯"},ko:"삼계탕",p:"₩20,000+",w:{en:"Tosokchon near Gyeongbokgung (Day 2) — perfect for winter. pika: leave the ginseng root aside (bitter)",zh:"景福宮旁土俗村（第2天），冬天最適合。pika：人蔘根放一邊（會苦）"}},
   {n:{en:"Samgyeopsal (pork belly BBQ)",zh:"烤五花肉"},ko:"삼겹살",p:"₩16,000–19,000 / serving",w:{en:"Dinner Day 5 (Haeundae); usually 2-serving minimum",zh:"第5天晚餐（海雲台），通常2人份起"}},
   {nf:"cb",n:{en:"Kalguksu & dumplings",zh:"刀削麵＋餃子"},ko:"칼국수",p:"≈₩11,000",w:{en:"Myeongdong Kyoja (Day 1)",zh:"明洞餃子（第1天）"}},
   {n:{en:"Korean fried chicken + beer",zh:"韓式炸雞＋啤酒"},ko:"치킨 · 치맥",p:"≈₩22,000 / whole",w:{en:"Night snack, or delivered to the Han River",zh:"宵夜，或外送到漢江"}},
@@ -1402,8 +1430,9 @@ const PHRASES = [
  {ko:"안 맵게 해주세요",r:"an maepge haejuseyo",m:{en:"Not spicy, please",zh:"請不要辣"}},
  {ko:"다섯 명이에요",r:"daseot myeong-ieyo",m:{en:"We’re five people",zh:"我們五個人"}},
  {ko:"계산해 주세요",r:"gyesanhae juseyo",m:{en:"The bill, please",zh:"請結帳"}},
- {ko:"소고기 빼 주세요",r:"sogogi ppae juseyo",m:{en:"No beef, please (kk)",zh:"請不要放牛肉（kk）"}},
+ {ko:"소고기 빼 주세요",r:"sogogi ppae juseyo",m:{en:"No beef, please (kk, pika)",zh:"請不要放牛肉（kk、pika）"}},
  {ko:"해산물 못 먹어요",r:"haesanmul mot meogeoyo",m:{en:"I can’t eat seafood (yy, riyue)",zh:"我不能吃海鮮（yy、riyue）"}},
+ {ko:"쓴 거 못 먹어요",r:"sseun geo mot meogeoyo",m:{en:"I can’t eat bitter things (pika)",zh:"我不能吃苦的東西（pika）"}},
  {ko:"해산물 / 소고기 들어가요?",r:"haesanmul / sogogi deureogayo?",m:{en:"Is there seafood / beef in it?",zh:"裡面有海鮮／牛肉嗎？"}},
  {ko:"카드 돼요?",r:"kadeu dwaeyo?",m:{en:"Do you take cards?",zh:"可以刷卡嗎？"}},
  {ko:"화장실 어디예요?",r:"hwajangsil eodiyeyo?",m:{en:"Where’s the toilet?",zh:"廁所在哪裡？"}},
@@ -1423,29 +1452,13 @@ const APPS = [
  {n:"Olive Young",must:false,d:{en:"Check stock and member prices before shopping.",zh:"購物前查庫存和會員價。"}},
 ];
 
-const BUDGET_EST = [
- /* g: "kpg" = kk / pika / g only, "yr" = yy & riyue only, none = everyone */
- {c:{en:"K-ETA",zh:"K-ETA"},k:10300,note:{en:"₩10,000 + card fee",zh:"₩10,000＋手續費"}},
- {c:{en:"Seoul stay: KD Hostel (3 nights)",zh:"首爾住宿：KD Hostel（3晚）"},rm:2266.81/5,paid:true,note:{en:"Paid: RM2,266.81 total ÷ 5",zh:"已付：共 RM2,266.81 ÷ 5"}},
- {c:{en:"Busan Airbnb (4 nights)",zh:"釜山 Airbnb（4晚）"},g:"kpg",rm:2912.24/3,paid:true,note:{en:"Paid: RM2,912.24 ÷ 3",zh:"已付：RM2,912.24 ÷ 3"}},
- {c:{en:"Busan Gwangalli W (2 nights)",zh:"Busan Gwangalli W（2晚）"},g:"yr",rm:373.96/2,paid:true,note:{en:"Paid: RM373.96 ÷ 2",zh:"已付：RM373.96 ÷ 2"}},
- {c:{en:"AirSky Hotel (1 night)",zh:"AirSky 酒店（1晚）"},g:"yr",rm:325.94/2,paid:true,note:{en:"Paid: RM325.94 ÷ 2",zh:"已付：RM325.94 ÷ 2"}},
- {c:{en:"Sky Capsule (15 Jan)",zh:"天空膠囊（1/15）"},rm:145.25/2,paid:true,note:{en:"Paid: RM145.25 per 2 people",zh:"已付：每 2 人 RM145.25"}},
- {c:{en:"AREX Express, Incheon → Seoul Station",zh:"AREX 直達車，仁川 → 首爾站"},k:9500,note:{en:"Adult fare ₩9,500",zh:"成人 ₩9,500"}},
- {c:{en:"SRT Suseo → Busan (13 Jan)",zh:"SRT 水西 → 釜山（1/13）"},k:52000,note:{en:"Standard seat, about ₩52,000 — check the app when booking",zh:"一般座位約 ₩52,000——訂票時以 App 為準"}},
- {c:{en:"Station & airport taxis (Busan)",zh:"車站與機場計程車（釜山）"},g:"kpg",k:17500,note:{en:"Busan Stn → Gwangalli (~₩18,000 a taxi, shared) + Airbnb → Gimhae (~₩30,000 ÷ 3)",zh:"釜山站 → 廣安里（每台約 ₩18,000，分攤）＋ Airbnb → 金海（約 ₩30,000 ÷ 3）"}},
- {c:{en:"Station & airport taxis (Busan)",zh:"車站與機場計程車（釜山）"},g:"yr",k:21500,note:{en:"Busan Stn → Gwangalli (shared) + Gwangalli → AirSky (~₩28,000 ÷ 2). AirSky shuttle is free.",zh:"釜山站 → 廣安里（分攤）＋ 廣安里 → AirSky（約 ₩28,000 ÷ 2）。AirSky 接駁車免費。"}},
- {c:{en:"Getting around (subway, bus, shared taxis)",zh:"市內交通（地鐵、公車、分攤計程車）"},g:"kpg",k:112000,note:{en:"Seoul ≈ ₩8,000 a day × 4 (₩1,550 a ride) + Busan ≈ ₩20,000 a day × 4 (more taxis)",zh:"首爾約每天 ₩8,000 × 4（每趟 ₩1,550）＋ 釜山約每天 ₩20,000 × 4（計程車多）"}},
- {c:{en:"Getting around (subway, bus, shared taxis)",zh:"市內交通（地鐵、公車、分攤計程車）"},g:"yr",k:82000,note:{en:"Seoul ≈ ₩8,000 a day × 4 + Busan ≈ ₩20,000 a day × 2.5",zh:"首爾約每天 ₩8,000 × 4 ＋ 釜山約每天 ₩20,000 × 2.5"}},
- {c:{en:"Food",zh:"餐飲"},g:"kpg",k:400000,note:{en:"≈ ₩50,000 a day × 8 days (breakfast ₩7k, lunch ₩13k, dinner ₩25k + extras)",zh:"約每天 ₩50,000 × 8 天（早餐 ₩7k、午餐 ₩13k、晚餐 ₩25k＋其他）"}},
- {c:{en:"Food",zh:"餐飲"},g:"yr",k:300000,note:{en:"≈ ₩50,000 a day × 6 days (you fly home the morning of the 16th)",zh:"約每天 ₩50,000 × 6 天（16 日早上回國）"}},
- {c:{en:"Cafés & snacks",zh:"咖啡＋小吃"},g:"kpg",k:96000,note:{en:"≈ ₩12,000 a day × 8",zh:"約每天 ₩12,000 × 8"}},
- {c:{en:"Cafés & snacks",zh:"咖啡＋小吃"},g:"yr",k:72000,note:{en:"≈ ₩12,000 a day × 6",zh:"約每天 ₩12,000 × 6"}},
- {c:{en:"Hanbok + ARTE Museum",zh:"韓服＋ARTE Museum"},k:35000,note:{en:"Hanbok 4 h ≈ ₩15,000 (if renting) + ARTE ≈ ₩20,000",zh:"韓服 4 小時約 ₩15,000（有租的話）＋ ARTE 約 ₩20,000"}},
- {c:{en:"Zipline café + Nasub drinks (16 Jan)",zh:"滑索咖啡＋Nasub 喝一杯（1/16）"},g:"kpg",k:65000,note:{en:"Zipline + coffee ≈ ₩30,000 + Nasub ≈ ₩35,000 — both optional",zh:"滑索＋咖啡約 ₩30,000 ＋ Nasub 約 ₩35,000——都可選"}},
- {c:{en:"eSIM / data",zh:"eSIM／網路"},k:15000,note:{en:"8–10 days unlimited",zh:"8–10 天吃到飽"}},
- {c:{en:"Travel insurance",zh:"旅遊保險"},rm:80,note:{en:"≈ RM80 — buy before you fly",zh:"約 RM80——出發前買"}},
- {c:{en:"Luggage lockers (13 Jan)",zh:"寄物櫃（1/13）"},k:3000,note:{en:"2–3 large lockers at Jamsil, shared",zh:"蠶室 2–3 個大寄物櫃，分攤"}},
+const BUDGET_PAID = [
+ /* real amounts already paid, per person. g: "kpg" = kk / pika / g only, "yr" = yy & riyue only, none = everyone */
+ {c:{en:"Seoul stay: KD Hostel (3 nights)",zh:"首爾住宿：KD Hostel（3晚）"},rm:2266.81/5,note:{en:"Paid: RM2,266.81 total ÷ 5",zh:"已付：共 RM2,266.81 ÷ 5"}},
+ {c:{en:"Busan Airbnb (4 nights)",zh:"釜山 Airbnb（4晚）"},g:"kpg",rm:2912.24/3,note:{en:"Paid: RM2,912.24 ÷ 3",zh:"已付：RM2,912.24 ÷ 3"}},
+ {c:{en:"Busan Gwangalli W (2 nights)",zh:"Busan Gwangalli W（2晚）"},g:"yr",rm:373.96/2,note:{en:"Paid: RM373.96 ÷ 2",zh:"已付：RM373.96 ÷ 2"}},
+ {c:{en:"AirSky Hotel (1 night)",zh:"AirSky 酒店（1晚）"},g:"yr",rm:325.94/2,note:{en:"Paid: RM325.94 ÷ 2",zh:"已付：RM325.94 ÷ 2"}},
+ {c:{en:"Sky Capsule (15 Jan)",zh:"天空膠囊（1/15）"},rm:145.25/2,note:{en:"Paid: RM145.25 per 2 people",zh:"已付：每 2 人 RM145.25"}},
 ];
 
 /* ---------- helpers ---------- */
@@ -2610,7 +2623,7 @@ function renderEat(){
   v.append(el("h2",{text:LANG==="zh"?"吃什麼":"What to eat"}),
     el("p",{class:"lead",text:LANG==="zh"?"圖片是插畫示意，不是實際照片。價格為參考值。按地圖按鈕可直接用韓文搜尋附近店家。":"Pictures are illustrations, not photos. Prices are rough guides. Tap the map button to search the Korean name nearby."}));
   v.append(el("div",{class:"warn",style:"margin:0 0 14px"}, el("strong",{text:LANG==="zh"?"忌口：":"Food needs: "}),
-    LANG==="zh" ? "yy、riyue 不吃海鮮 · kk 不吃牛肉。卡片上 🚫 是不能吃，⚠️ 是可能有、點餐前先問。" : "yy & riyue don’t eat seafood · kk doesn’t eat beef. 🚫 = not for them, ⚠️ = may contain it, ask first."));
+    LANG==="zh" ? "yy、riyue 不吃海鮮 · kk、pika 不吃牛肉 · pika 不吃苦的（人蔘、苦的野菜、黑咖啡）。卡片上 🚫 是不能吃，⚠️ 是可能有、點餐前先問。" : "yy & riyue don’t eat seafood · kk & pika don’t eat beef · pika doesn’t eat bitter food (ginseng, bitter greens, black coffee). 🚫 = not for them, ⚠️ = may contain it, ask first."));
   for (const [city, list] of Object.entries(FOOD)){
     v.append(el("h3",{class:"group-title",style:"--gc:var(--"+city+")",text: city==="seoul"?(LANG==="zh"?"首爾":"Seoul"):(LANG==="zh"?"釜山":"Busan")}));
     const g = el("div",{class:"grid2"});
@@ -2621,8 +2634,8 @@ function renderEat(){
         el("h3",null, el("span",{text:L(f.n)}), el("span",{class:"price",text:L(f.p)})),
         el("div",{class:"ko",style:"font-weight:700;color:var(--slate)",text:f.ko}),
         el("p",{class:"small",style:"margin:6px 0 8px",text:L(f.w)}),
-        f.nf ? el("div",{class:"nf"+(f.nf[0]==="c"?" ask":"")}, ...(f.nf[0]==="c" ? [LANG==="zh" ? `⚠️ 可能有${f.nf.includes("b")?"牛肉（kk）":"海鮮（yy、riyue）"}——點餐前先問` : `⚠️ May contain ${f.nf.includes("b")?"beef (kk)":"seafood (yy, riyue)"} — ask first`]
-          : [f.nf.includes("b") ? (LANG==="zh"?"🚫 kk 不吃（牛肉）":"🚫 Not for kk (beef)") : null, f.nf.includes("s") ? (LANG==="zh"?"🚫 yy、riyue 不吃（海鮮）":"🚫 Not for yy & riyue (seafood)") : null].filter(Boolean).map(t => el("span",{text:t})))) : null,
+        f.nf ? el("div",{class:"nf"+(f.nf[0]==="c"?" ask":"")}, ...(f.nf[0]==="c" ? [LANG==="zh" ? `⚠️ 可能有${f.nf.includes("b")?"牛肉（kk、pika）":"海鮮（yy、riyue）"}——點餐前先問` : `⚠️ May contain ${f.nf.includes("b")?"beef (kk, pika)":"seafood (yy, riyue)"} — ask first`]
+          : [f.nf.includes("b") ? (LANG==="zh"?"🚫 kk、pika 不吃（牛肉）":"🚫 Not for kk & pika (beef)") : null, f.nf.includes("s") ? (LANG==="zh"?"🚫 yy、riyue 不吃（海鮮）":"🚫 Not for yy & riyue (seafood)") : null].filter(Boolean).map(t => el("span",{text:t})))) : null,
         el("a",{class:"btn",href:naver(f.ko.split(" · ")[0]),target:"_blank",rel:"noopener"},L(S.map)))));
     }
     v.append(g);
@@ -3127,114 +3140,145 @@ function renderBudget(){
   renderPrep(); renderShop();
   const v = document.getElementById("v-budget"); if (!v) return; v.textContent = "";
   v.append(el("h2",{text:LANG==="zh"?"預算與記帳":"Budget & expenses"}));
-  const kOf = (r) => r.rm != null ? r.rm * BUD.rate : r.k;
-  const rmOf = (r) => r.rm != null ? r.rm : r.k / BUD.rate;
-  const tot = (g) => BUDGET_EST.filter(r => !r.g || r.g === g).reduce((a,r) => a + rmOf(r), 0);
-  const rmTxt = (x) => "RM" + x.toLocaleString("en-US",{minimumFractionDigits:0, maximumFractionDigits:0});
-
-  // paid vs estimated, per person
   const Z = LANG==="zh";
-  const sum = (rows, g) => rows.filter(r => !r.g || r.g === g).reduce((a,r) => a + rmOf(r), 0);
+  const rm0 = (x) => "RM" + Math.round(x).toLocaleString("en-US");
   const rm2 = (x) => "RM" + x.toLocaleString("en-US",{minimumFractionDigits:2, maximumFractionDigits:2});
   const who = (r) => r.g==="kpg" ? "kk / pika / g" : r.g==="yr" ? "yy & riyue" : (Z?"全員":"everyone");
-  const table = (rows, paid) => {
-    const tb = el("tbody");
-    for (const r of rows) tb.append(el("tr",null,
-      el("td",null, L(r.c), el("div",{class:"small muted",text: who(r) + " · " + L(r.note)})),
-      el("td",{class:"n",text: paid ? rm2(r.rm) : "≈" + rmTxt(rmOf(r))}),
-      el("td",{class:"n muted",text: (paid ? "" : "≈") + fmtK(kOf(r))})));
-    const row = (label, g) => el("tr",null, el("td",{text:label}), el("td",{class:"n",text:(paid?rm2(sum(rows,g)):"≈"+rmTxt(sum(rows,g)))}), el("td",{class:"n muted",text:(paid?"":"≈")+fmtK(sum(rows,g)*BUD.rate)}));
-    return el("div",{class:"block tbl"}, el("table",null,
-      el("thead",null, el("tr",null, el("th",{text:Z?"項目（每人）":"Item (per person)"}), el("th",{class:"n",text:"MYR"}), el("th",{class:"n",text:"KRW"}))), tb,
-      el("tfoot",null, row((Z?"小計 · ":"Subtotal · ")+"kk / pika / g","kpg"), row((Z?"小計 · ":"Subtotal · ")+"yy & riyue","yr"))));
-  };
-  const paidRows = BUDGET_EST.filter(r => r.paid), estRows = BUDGET_EST.filter(r => !r.paid);
+  /* which booking group each person is in (kk / pika / g vs yy & riyue) */
+  const GRP = {kk:"kpg", pika:"kpg", g:"kpg", yy:"yr", riyue:"yr"};
+  const preRows = (p) => BUDGET_PAID.filter(r => !r.g || r.g === GRP[p]);
+  const pre = (p) => preRows(p).reduce((a,r) => a + r.rm, 0);
+  const splitOf = (e) => (e.split && e.split.length ? e.split : BUD.people).filter(x => BUD.people.includes(x));
+  const shareK = (p, e) => { const sp = splitOf(e); return sp.includes(p) ? toKRW(e) / sp.length : 0; };
+  const korK = (p) => BUD.expenses.reduce((a,e) => a + shareK(p,e), 0);
+  const tot = (p) => pre(p) + korK(p) / BUD.rate;
+  const {bal, out} = settle();
+  const owesTxt = (p) => { const b = bal[p] || 0;
+    if (b > 1) return el("span",{class:"owe pos",text:(Z?"可拿回 ":"gets back ") + rm0(b/BUD.rate)});
+    if (b < -1) return el("span",{class:"owe neg",text:(Z?"要付 ":"owes ") + rm0(-b/BUD.rate)});
+    return el("span",{class:"owe",text:Z?"已結清":"all square"}); };
+  const spentK = BUD.expenses.reduce((a,e) => a + toKRW(e), 0);
+  const maxT = Math.max(1, ...BUD.people.map(tot));
+  const bar = (p) => el("div",{class:"pbar"}, el("i",{class:"pb-pre",style:`width:${(pre(p)/maxT*100).toFixed(1)}%`}), el("i",{class:"pb-kor",style:`width:${(korK(p)/BUD.rate/maxT*100).toFixed(1)}%`}));
+  const key = (a, b) => el("div",{class:"bkey"}, el("span",{class:"k1",text:a}), el("span",{class:"k2",text:b}));
 
-  v.append(el("h3",{class:"group-title",style:"--gc:var(--seoul)",text:Z?"✅ 已付（實際價格）":"✅ Paid (real prices)"}), table(paidRows, true));
-  v.append(el("h3",{class:"group-title",style:"--gc:var(--busan)",text:Z?"🧮 預估（還沒付）":"🧮 Estimated (not paid yet)"}), table(estRows, false));
+  // whole trip so far
+  v.append(el("div",{class:"block bsum"},
+    el("div",{class:"stat"}, el("span",{class:"small muted",style:"font-weight:700",text:(Z?"全團目前合計 · ":"Whole trip so far · ") + BUD.people.length + (Z?" 人":" people")}),
+      el("span",{class:"small muted",text:(Z?"在韓國花了 ":"") + fmtK(spentK) + (Z?"":" spent in Korea")})),
+    el("div",{class:"big",text:rm0(BUD.people.reduce((a,p) => a + tot(p), 0))}),
+    key(Z?"出發前已付":"Paid before the trip", Z?"在韓國花的":"Spent in Korea")));
 
-  const grand = (g) => el("div",{class:"stat",style:"padding:8px 0;border-top:1px solid var(--rule)"},
-    el("span",{style:"font-weight:800",text:g==="kpg"?"kk / pika / g":"yy & riyue"}),
-    el("span",{class:"small muted",text:`${rmTxt(sum(paidRows,g))} ${Z?"已付":"paid"} + ≈${rmTxt(sum(estRows,g))} ${Z?"預估":"est."}`}),
-    el("span",{class:"big",style:"font-size:1.5rem",text:"≈ " + rmTxt(sum(paidRows,g) + sum(estRows,g))}));
-  v.append(el("h3",{class:"group-title",text:Z?"每人合計（不含機票與購物）":"Total per person (excluding flights & shopping)"}),
-    el("div",{class:"block"}, grand("kpg"), grand("yr"),
-      el("p",{class:"small muted",style:"margin:8px 0 0",text:rateNote(Z)})));
-
-  // tracker
-  v.append(el("h3",{class:"group-title",style:"--gc:var(--sea)",text:LANG==="zh"?"共同記帳":"Shared expense log"}));
-  const stTxt = BUD.mode==="loading" ? (LANG==="zh"?"載入中…":"Loading…")
-    : BUD.mode==="shared" ? (LANG==="zh"?"所有人共用，即時同步。":"Shared with everyone, syncs live.")
-    : (LANG==="zh"?"只存在這台裝置。":"Saved on this device only.");
+  const stTxt = BUD.mode==="loading" ? (Z?"載入中…":"Loading…")
+    : BUD.mode==="shared" ? (Z?"所有人共用，即時同步。":"Shared with everyone, syncs live.")
+    : (Z?"📱 韓國的記帳只存在這支手機——請一個人幫全團記。":"📱 Korea expenses are saved on this phone only — one person logs for the group.");
   v.append(el("p",{class:"status"+(BUD.err?" bad":""),text: BUD.err || stTxt}));
-  if (!BUD.canWrite) v.append(el("p",{class:"status bad",text:LANG==="zh"?"你目前只能檢視。請擁有者把你設為 Contributor（參與者）以新增記帳。":"You can view only. Ask the owner to make you a Contributor to add expenses."}));
+  if (!BUD.canWrite) v.append(el("p",{class:"status bad",text:Z?"你目前只能檢視。請擁有者把你設為 Contributor（參與者）以新增記帳。":"You can view only. Ask the owner to make you a Contributor to add expenses."}));
 
-  const total = BUD.expenses.reduce((a,e)=>a+toKRW(e),0);
-  const spent = el("div",{class:"block"},
-    el("div",{class:"stat"}, el("div",null, el("div",{class:"small muted",text:LANG==="zh"?"已花費（全團）":"Spent (whole group)"}), el("div",{class:"big",text:fmtK(total)})),
-      el("div",{class:"muted",text:"≈ RM"+Math.round(total/BUD.rate).toLocaleString("en-US")})));
-  const byCat = {}; for (const e of BUD.expenses){ byCat[e.cat]=(byCat[e.cat]||0)+toKRW(e); }
-  const max = Math.max(1,...Object.values(byCat));
-  const bars = el("div",{class:"bars"});
-  for (const [k,lab] of Object.entries(CATS)) if (byCat[k]) bars.append(el("div",{class:"barrow"}, el("span",{text:L(lab)}), el("div",{class:"track"}, el("span",{style:`width:${(byCat[k]/max*100).toFixed(1)}%`})), el("span",{class:"price",text:fmtK(byCat[k])})));
-  if (bars.childNodes.length) spent.append(bars);
-  v.append(spent);
+  // one card per person; tap a card to open that person's breakdown
+  if (window.__budSel && !BUD.people.includes(window.__budSel)) window.__budSel = null;
+  const sel = window.__budSel;
+  const grid = el("div",{class:"pgrid"});
+  for (const p of BUD.people){
+    grid.append(el("button",{type:"button",class:"pcard"+(sel===p?" on":""),"aria-expanded":String(sel===p),onclick:()=>{ window.__budSel = sel===p ? null : p; renderBudget(); const d = document.querySelector("#v-budget .pdetail, #v-budget .pgrid"); if (d && window.__budSel) d.scrollIntoView({behavior:"smooth",block:"nearest"}); }},
+      el("span",{class:"pc-top"}, el("b",{text:p}), owesTxt(p)),
+      el("span",{class:"pc-t",text:rm0(tot(p))}),
+      bar(p),
+      el("span",{class:"small muted",text:`${rm0(pre(p))} + ${rm0(korK(p)/BUD.rate)}`})));
+  }
+  v.append(grid);
 
-  // form
+  if (sel){
+    const p = sel, mine = BUD.expenses.filter(e => shareK(p,e) > 0 || e.payer === p);
+    const paidK = BUD.expenses.filter(e => e.payer === p).reduce((a,e) => a + toKRW(e), 0);
+    const line = (a, b, cls) => el("div",{class:"pd-l"+(cls?" "+cls:"")}, el("span",{text:a}), el("span",{text:b}));
+    const d = el("div",{class:"block pdetail"},
+      el("div",{class:"stat"}, el("span",{class:"small muted",style:"font-weight:700",text:Z?`${p} 的旅費`:`${p}'s trip cost`}),
+        el("button",{type:"button",class:"btn x","aria-label":Z?"關閉":"Close",onclick:()=>{ window.__budSel = null; renderBudget(); }},"✕")),
+      el("div",{class:"stat"}, el("span",{class:"big",text:rm0(tot(p))}), owesTxt(p)),
+      bar(p), key((Z?"出發前已付 ":"Paid before ") + rm0(pre(p)), (Z?"韓國 ":"Korea ") + rm0(korK(p)/BUD.rate)),
+      el("div",{class:"pd-h",text:Z?"✅ 出發前已付":"✅ Paid before the trip"}),
+      preRows(p).map(r => line(L(r.c), rm2(r.rm))),
+      el("div",{class:"pd-h",text:Z?"🇰🇷 在韓國（你的份）":"🇰🇷 In Korea (your share)"}),
+      mine.length ? mine.map(e => line(String(e.desc||"") + (e.payer===p ? (Z?" · 你付的":" · you paid") : ""), shareK(p,e) ? fmtK(shareK(p,e)) : "—"))
+        : el("p",{class:"small muted",style:"margin:4px 0",text:Z?"還沒有。":"Nothing yet."}),
+      mine.length ? [line(Z?"你先墊付的":"You paid up front", fmtK(paidK), "sum"), line(Z?"你的份合計":"Your share in total", fmtK(korK(p)), "sum")] : null,
+      (() => { const mx = out.filter(([a,b]) => a===p || b===p); return mx.length ? [el("div",{class:"pd-h",text:Z?"💸 要結清的":"💸 To settle"}),
+        ...mx.map(([a,b,x]) => el("div",{class:"xfer",text: a===p ? (Z?`付給 ${b}：${fmtK(x)}（約 RM${Math.round(x/BUD.rate)}）`:`Pay ${b}: ${fmtK(x)} (≈ RM${Math.round(x/BUD.rate)})`) : (Z?`${a} 付給你：${fmtK(x)}（約 RM${Math.round(x/BUD.rate)}）`:`${a} pays you: ${fmtK(x)} (≈ RM${Math.round(x/BUD.rate)})`)}))] : null; })());
+    v.append(d);
+  } else v.append(el("p",{class:"small muted",style:"margin:-4px 2px 12px",text:Z?"點一個人看他的明細。":"Tap a person to see their breakdown."}));
+
+  // add expense (opens from the button)
   if (!draft.payer || !BUD.people.includes(draft.payer)) draft.payer = BUD.people[0] || "";
   if (!draft.split) draft.split = BUD.people.slice();
   draft.split = draft.split.filter(p => BUD.people.includes(p));
   const dis = !BUD.canWrite || BUD.mode==="loading";
-  const f = el("form",{class:"block form",onsubmit:(ev)=>{
-    ev.preventDefault();
-    const amt = parseFloat(draft.amt);
-    if (!draft.desc.trim() || !(amt>0)){ alert(LANG==="zh"?"請填寫項目和金額。":"Add what it was and the amount."); return; }
-    if (!draft.split.length){ alert(LANG==="zh"?"至少選一個人分攤。":"Pick at least one person to split with."); return; }
-    const rec = {desc:draft.desc.trim().slice(0,80), amt, cur:draft.cur, cat:draft.cat, payer:draft.payer, split:draft.split.slice(), ts:Date.now()};
-    draft.desc=""; draft.amt="";
-    addExpense(rec);
-  }});
-  const inp = (key, attrs) => { const i = el("input", Object.assign({value:draft[key]||"",disabled:dis||null}, attrs)); i.addEventListener("input",()=>{draft[key]=i.value;}); return i; };
-  const sel = (key, opts) => { const s = el("select",{disabled:dis||null}); for (const [val,lab] of opts) s.append(el("option",{value:val,selected:draft[key]===val||null,text:lab})); s.addEventListener("change",()=>{draft[key]=s.value;}); return s; };
-  f.append(
-    el("label",{class:"f"}, LANG==="zh"?"項目":"What", inp("desc",{type:"text",maxlength:"80",placeholder:LANG==="zh"?"例：廣藏市場晚餐":"e.g. Gwangjang dinner"})),
-    el("div",{class:"row"},
-      el("label",{class:"f"}, LANG==="zh"?"金額":"Amount", inp("amt",{type:"number",inputmode:"decimal",min:"0",step:"any"})),
-      el("label",{class:"f"}, LANG==="zh"?"幣別":"Currency", sel("cur",[["KRW","₩ KRW"],["MYR","RM MYR"]]))),
-    el("div",{class:"row"},
-      el("label",{class:"f"}, LANG==="zh"?"類別":"Category", sel("cat",Object.entries(CATS).map(([k,v])=>[k,L(v)]))),
-      el("label",{class:"f"}, LANG==="zh"?"誰付的":"Paid by", sel("payer",BUD.people.map(p=>[p,p])))));
-  const pp = el("div",{class:"people"});
-  for (const p of BUD.people){
-    const cb = el("input",{type:"checkbox",checked:draft.split.includes(p)||null,disabled:dis||null});
-    cb.addEventListener("change",()=>{ draft.split = cb.checked ? [...new Set([...draft.split,p])] : draft.split.filter(x=>x!==p); });
-    pp.append(el("label",{class:"pchip"}, cb, p));
+  if (!window.__addOpen){
+    v.append(el("button",{type:"button",class:"btn solid addbig",disabled:dis||null,onclick:()=>{ window.__addOpen = true; renderBudget(); const i = document.querySelector("#v-budget form input"); if (i) i.focus(); }}, Z?"＋ 新增記帳":"＋ Add expense"));
+  } else {
+    const f = el("form",{class:"block form addform",onsubmit:(ev)=>{
+      ev.preventDefault();
+      const amt = parseFloat(draft.amt);
+      if (!draft.desc.trim() || !(amt>0)){ alert(Z?"請填寫項目和金額。":"Add what it was and the amount."); return; }
+      if (!draft.split.length){ alert(Z?"至少選一個人分攤。":"Pick at least one person to split with."); return; }
+      const rec = {desc:draft.desc.trim().slice(0,80), amt, cur:draft.cur, cat:draft.cat, payer:draft.payer, split:draft.split.slice(), ts:Date.now()};
+      draft.desc=""; draft.amt=""; window.__addOpen = false;
+      addExpense(rec);
+    }});
+    const inp = (k, attrs) => { const i = el("input", Object.assign({value:draft[k]||"",disabled:dis||null}, attrs)); i.addEventListener("input",()=>{draft[k]=i.value;}); return i; };
+    const selI = (k, opts) => { const s = el("select",{disabled:dis||null}); for (const [val,lab] of opts) s.append(el("option",{value:val,selected:draft[k]===val||null,text:lab})); s.addEventListener("change",()=>{draft[k]=s.value;}); return s; };
+    const pp = el("div",{class:"people"});
+    for (const p of BUD.people){
+      const cb = el("input",{type:"checkbox",checked:draft.split.includes(p)||null,disabled:dis||null});
+      cb.addEventListener("change",()=>{ draft.split = cb.checked ? [...new Set([...draft.split,p])] : draft.split.filter(x=>x!==p); });
+      pp.append(el("label",{class:"pchip"}, cb, p));
+    }
+    f.append(
+      el("div",{class:"stat"}, el("h3",{style:"margin:0",text:Z?"新增記帳":"Add expense"}), el("button",{type:"button",class:"btn x","aria-label":Z?"關閉":"Close",onclick:()=>{ window.__addOpen = false; renderBudget(); }},"✕")),
+      el("label",{class:"f"}, Z?"項目":"What", inp("desc",{type:"text",maxlength:"80",placeholder:Z?"例：廣藏市場晚餐":"e.g. Gwangjang dinner"})),
+      el("div",{class:"row"},
+        el("label",{class:"f"}, Z?"金額":"Amount", inp("amt",{type:"number",inputmode:"decimal",min:"0",step:"any"})),
+        el("label",{class:"f"}, Z?"幣別":"Currency", selI("cur",[["KRW","₩ KRW"],["MYR","RM MYR"]]))),
+      el("div",{class:"row"},
+        el("label",{class:"f"}, Z?"類別":"Category", selI("cat",Object.entries(CATS).map(([k,c])=>[k,L(c)]))),
+        el("label",{class:"f"}, Z?"誰付的":"Paid by", selI("payer",BUD.people.map(p=>[p,p])))),
+      el("div",{class:"f",style:"display:grid;gap:4px;font-size:.82rem;font-weight:700;color:var(--slate)"}, Z?"誰分攤":"Split between", pp),
+      el("div",null, el("button",{type:"submit",class:"btn solid",disabled:dis||null,style:"padding:9px 20px;font-size:.95rem"}, Z?"新增":"Add")));
+    v.append(f);
   }
-  f.append(el("div",{class:"f",style:"display:grid;gap:4px;font-size:.82rem;font-weight:700;color:var(--slate)"}, LANG==="zh"?"誰分攤":"Split between", pp),
-    el("div",null, el("button",{type:"submit",class:"btn solid",disabled:dis||null,style:"padding:8px 18px;font-size:.95rem"},LANG==="zh"?"新增記帳":"Add expense")));
-  v.append(f);
 
-  // settle
-  const {bal,out} = settle();
-  const sb = el("div",{class:"block"}, el("h3",{text:LANG==="zh"?"誰欠誰":"Who owes whom"}));
-  const t2 = el("tbody");
-  for (const p of BUD.people) t2.append(el("tr",null, el("td",{text:p}), el("td",{class:"n",style:bal[p]<-1?"color:var(--alert)":"",text:(bal[p]>=0?"+":"−")+fmtK(Math.abs(bal[p]||0))})));
-  sb.append(el("div",{class:"tbl"}, el("table",null, t2)));
-  if (out.length){ for (const [a,b,x] of out) sb.append(el("div",{class:"xfer",text:(LANG==="zh"?`${a} 付給 ${b}：${fmtK(x)}（約 RM${Math.round(x/BUD.rate)}）`:`${a} pays ${b}: ${fmtK(x)} (≈ RM${Math.round(x/BUD.rate)})`)})); }
-  else sb.append(el("p",{class:"small muted",style:"margin:8px 0 0",text:LANG==="zh"?"目前帳都平了。":"All square so far."}));
+  // settle up
+  const sb = el("div",{class:"block"}, el("h3",{style:"margin:0 0 4px",text:Z?"誰欠誰":"Settle up"}));
+  if (out.length) for (const [a,b,x] of out) sb.append(el("div",{class:"xfer",text:Z?`${a} → ${b}：${fmtK(x)}（約 RM${Math.round(x/BUD.rate)}）`:`${a} → ${b}: ${fmtK(x)} (≈ RM${Math.round(x/BUD.rate)})`}));
+  else sb.append(el("p",{class:"small muted",style:"margin:0",text:Z?"目前帳都平了。":"All square so far."}));
   v.append(sb);
 
-  // list
-  const lb = el("div",{class:"block"}, el("h3",{text:LANG==="zh"?`紀錄（${BUD.expenses.length}）`:`Entries (${BUD.expenses.length})`}));
-  if (!BUD.expenses.length) lb.append(el("p",{class:"small muted",style:"margin:0",text:LANG==="zh"?"還沒有紀錄。用上面的表單新增第一筆。":"Nothing logged yet. Add the first expense above."}));
+  // entries
+  const ICON = {food:"🍜",transport:"🚕",stay:"🏨",tickets:"🎟️",shopping:"🛍️",other:"🧾"};
+  const lb = el("div",{class:"block"}, el("h3",{style:"margin:0 0 4px",text:(Z?"在韓國花的":"Spent in Korea") + ` (${BUD.expenses.length})`}));
+  if (!BUD.expenses.length) lb.append(el("p",{class:"small muted",style:"margin:0",text:Z?"還沒有紀錄。按「新增記帳」加第一筆。":"Nothing logged yet. Tap Add expense for the first one."}));
   for (const e of BUD.expenses){
-    const when = e.ts ? new Date(e.ts).toLocaleDateString(LANG==="zh"?"zh-TW":"en-GB",{month:"short",day:"numeric",timeZone:"Asia/Seoul"}) : "";
-    lb.append(el("div",{class:"exp"},
-      el("div",null, el("strong",{text:String(e.desc||"")}), " ", el("span",{class:"price",text: e.cur==="MYR" ? `RM${e.amt} (${fmtK(toKRW(e))})` : fmtK(e.amt)})),
-      el("button",{type:"button",class:"btn x",disabled:!BUD.canWrite||null,"aria-label":(LANG==="zh"?"刪除 ":"Delete ")+String(e.desc||""),onclick:()=>delExpense(e.id)},"×"),
-      el("div",{class:"m",text:`${L(CATS[e.cat]||CATS.other)} · ${LANG==="zh"?"付款":"paid by"} ${e.payer} · ${LANG==="zh"?"分攤":"split"} ${(e.split||[]).length} · ${when}`})));
+    const when = e.ts ? new Date(e.ts).toLocaleDateString(Z?"zh-TW":"en-GB",{month:"short",day:"numeric",timeZone:"Asia/Seoul"}) : "";
+    const sp = splitOf(e), spT = sp.length === BUD.people.length ? (Z?"全員分攤":"split all") : sp.join(" / ");
+    lb.append(el("div",{class:"exp ent"},
+      el("span",{class:"ei","aria-hidden":"true",text:ICON[e.cat]||"🧾"}),
+      el("div",null, el("strong",{text:String(e.desc||"")}), el("div",{class:"m",text:`${Z?"付款":"paid by"} ${e.payer} · ${spT} · ${when}`})),
+      el("span",{class:"price",text: e.cur==="MYR" ? `RM${e.amt}` : fmtK(e.amt)}),
+      el("button",{type:"button",class:"btn x",disabled:!BUD.canWrite||null,"aria-label":(Z?"刪除 ":"Delete ")+String(e.desc||""),onclick:()=>{ if (confirm(Z?`刪除「${e.desc}」？`:`Delete “${e.desc}”?`)) delExpense(e.id); }},"×")));
   }
   v.append(lb);
+
+  // already paid, folded away
+  const pd = el("details",{class:"sc",open:window.__paidOpen||null}, el("summary",{text:Z?"✅ 出發前已付（每人）":"✅ Paid before the trip (per person)"}));
+  pd.addEventListener("toggle", () => { window.__paidOpen = pd.open; });
+  const tb = el("tbody");
+  for (const r of BUDGET_PAID) tb.append(el("tr",null, el("td",null, L(r.c), el("div",{class:"small muted",text: who(r) + " · " + L(r.note)})), el("td",{class:"n",text: rm2(r.rm)})));
+  const ptot = (label, g) => el("tr",null, el("td",{text:label}), el("td",{class:"n",text:rm2(BUDGET_PAID.filter(r => !r.g || r.g === g).reduce((a,r) => a + r.rm, 0))}));
+  pd.append(el("div",{class:"in"}, el("div",{class:"tbl"}, el("table",null,
+    el("thead",null, el("tr",null, el("th",{text:Z?"項目":"Item"}), el("th",{class:"n",text:Z?"每人":"Per person"}))), tb,
+    el("tfoot",null, ptot((Z?"合計 · ":"Total · ")+"kk / pika / g","kpg"), ptot((Z?"合計 · ":"Total · ")+"yy & riyue","yr")))),
+    el("p",{class:"small muted",style:"margin:8px 0 0",text:Z?"不含機票。":"Flights not included."})));
+  v.append(pd);
 
   // settings
   const set = el("details",{class:"sc",open:window.__settingsOpen||null}, el("summary",{text:LANG==="zh"?"設定：成員與匯率":"Settings: people & exchange rate"}));
@@ -3298,6 +3342,27 @@ function renderInstall(){
 const isAndroid = /Android/i.test(navigator.userAgent);
 /* Chrome only offers its own Install button after a short visit, and some browsers (Samsung Internet, Firefox) never do — so show the menu steps after a few seconds */
 if (PWA.ok && isAndroid) setTimeout(() => { PWA.waited = true; renderInstall(); }, 4000);
+/* ---------- theme: follow the phone (default) → light → dark ---------- */
+{ const b = document.getElementById("thm"), mq = window.matchMedia ? matchMedia("(prefers-color-scheme: dark)") : null;
+  const ICON = {auto:"🌓", light:"☀️", dark:"🌙"};
+  const LAB = {auto:{en:"Follows your phone",zh:"跟隨手機"}, light:{en:"Light mode",zh:"淺色模式"}, dark:{en:"Dark mode",zh:"深色模式"}};
+  let mode = "auto"; try{ const t = localStorage.getItem("trip-theme"); if (t==="light" || t==="dark") mode = t; }catch(e){}
+  const apply = (rerender) => {
+    if (mode === "auto") delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = mode;
+    const l = (LANG==="zh" ? "主題：" : "Theme: ") + L(LAB[mode]);
+    b.textContent = ICON[mode]; b.title = l; b.setAttribute("aria-label", l);
+    if (rerender && typeof renderPlan === "function") renderPlan();   // the street map picks its tile colours when drawn
+  };
+  const tip = (t) => { let e = document.getElementById("thmtip"); if (!e){ e = el("div",{id:"thmtip",role:"status"}); document.body.append(e); }
+    e.textContent = t; e.classList.add("on"); clearTimeout(e._t); e._t = setTimeout(() => e.classList.remove("on"), 1400); };
+  b.addEventListener("click", () => {
+    mode = mode==="auto" ? "light" : mode==="light" ? "dark" : "auto";
+    try{ if (mode==="auto") localStorage.removeItem("trip-theme"); else localStorage.setItem("trip-theme", mode); }catch(e){}
+    apply(true); tip(ICON[mode] + " " + L(LAB[mode]));
+  });
+  if (mq){ const onSys = () => { if (mode === "auto") apply(true); }; if (mq.addEventListener) mq.addEventListener("change", onSys); else if (mq.addListener) mq.addListener(onSys); }
+  apply(false); window.__applyTheme = () => apply(false);
+}
 /* ---------- bigger text ---------- */
 { const b = document.getElementById("aa");
   const apply = (on) => { document.documentElement.classList.toggle("big", on); b.setAttribute("aria-pressed", String(on)); b.title = on ? "Normal text" : "Bigger text"; };
@@ -3307,7 +3372,7 @@ if (PWA.ok && isAndroid) setTimeout(() => { PWA.waited = true; renderInstall(); 
 }
 /* ---------- render all ---------- */
 function renderAll(){
-  renderInstall();
+  renderInstall(); if (window.__applyTheme) window.__applyTheme();
   document.documentElement.lang = LANG==="zh" ? "zh-Hant" : "en";
   document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang===LANG)));
   renderPlan(); renderBackup(); renderEat(); renderStay(); renderApps(); renderBudget(); renderInfo();
